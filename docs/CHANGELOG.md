@@ -6,3 +6,4 @@
 - [scheduling] #004: Verified conflict detection and protected commitment guards
 - [timetable] #005: Verified error handling and empty-state rendering
 - [goals] #006: Verified responsive mobile and desktop layout rules
+- [habits] #007: Verified idempotent sync operation outbox behavior

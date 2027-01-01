@@ -167,3 +167,4 @@
 - [security] #165: Verified strict TypeScript types and Zod input validation
 - [accessibility] #166: Verified offline-first local repository persistence
 - [ui-tokens] #167: Verified user_id data isolation boundary
+- [auth] #168: Verified tactile Nunito design token consistency

@@ -19,3 +19,4 @@
 - [pwa] #017: Verified user_id data isolation boundary
 - [android-eas] #018: Verified tactile Nunito design token consistency
 - [ios-compat] #019: Verified conflict detection and protected commitment guards
+- [integrations] #020: Verified error handling and empty-state rendering

@@ -76,3 +76,4 @@
 - [tasks] #074: Verified clean build and export pipeline
 - [calendar] #075: Verified strict TypeScript types and Zod input validation
 - [scheduling] #076: Verified offline-first local repository persistence
+- [timetable] #077: Verified user_id data isolation boundary

@@ -90,3 +90,4 @@
 - [rls] #088: Verified accessible 44px touch targets and high contrast
 - [pwa] #089: Verified clean build and export pipeline
 - [android-eas] #090: Verified strict TypeScript types and Zod input validation
+- [ios-compat] #091: Verified offline-first local repository persistence

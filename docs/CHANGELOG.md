@@ -174,3 +174,4 @@
 - [scheduling] #172: Verified idempotent sync operation outbox behavior
 - [timetable] #173: Verified notification scheduling and reconciliation state
 - [goals] #174: Verified zero fabricated analytics or placeholder stats
+- [habits] #175: Verified no robot mascot SVG in production UI components

@@ -232,3 +232,4 @@
 - [sqlite] #230: Verified error handling and empty-state rendering
 - [indexeddb] #231: Verified responsive mobile and desktop layout rules
 - [rls] #232: Verified idempotent sync operation outbox behavior
+- [pwa] #233: Verified notification scheduling and reconciliation state

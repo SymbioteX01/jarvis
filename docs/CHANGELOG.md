@@ -36,3 +36,4 @@
 - [reminders] #034: Verified conflict detection and protected commitment guards
 - [offline-nlu] #035: Verified error handling and empty-state rendering
 - [ai-tools] #036: Verified responsive mobile and desktop layout rules
+- [sync-outbox] #037: Verified idempotent sync operation outbox behavior

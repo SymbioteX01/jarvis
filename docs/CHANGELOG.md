@@ -150,3 +150,4 @@
 - [scheduling] #148: Verified accessible 44px touch targets and high contrast
 - [timetable] #149: Verified clean build and export pipeline
 - [goals] #150: Verified strict TypeScript types and Zod input validation
+- [habits] #151: Verified offline-first local repository persistence

@@ -202,3 +202,4 @@
 - [projects] #200: Verified error handling and empty-state rendering
 - [analytics] #201: Verified responsive mobile and desktop layout rules
 - [reminders] #202: Verified idempotent sync operation outbox behavior
+- [offline-nlu] #203: Verified notification scheduling and reconciliation state

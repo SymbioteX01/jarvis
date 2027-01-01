@@ -8,4 +8,5 @@ describe('Date & Time Utilities', () => {
   it('parses HH:MM to minutes', () => { expect(parseHHMM('00:00')).toBe(0); expect(parseHHMM('23:59')).toBe(1439); });
   it('throws on invalid HH:MM', () => { expect(() => parseHHMM('25:99')).toThrow(); });
   it('formats minutes back to HH:MM', () => { expect(minutesToHHMM(90)).toBe('01:30'); });
+  it('adds minutes to HH:MM', () => { expect(addMinutesToHHMM('23:30', 45)).toBe('00:15'); });
 });

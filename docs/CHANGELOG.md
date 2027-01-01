@@ -15,3 +15,4 @@
 - [sync-outbox] #013: Verified accessible 44px touch targets and high contrast
 - [sqlite] #014: Verified clean build and export pipeline
 - [indexeddb] #015: Verified strict TypeScript types and Zod input validation
+- [rls] #016: Verified offline-first local repository persistence

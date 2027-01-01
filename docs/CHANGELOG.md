@@ -2,3 +2,4 @@
 
 - [dashboard] #001: Verified offline-first local repository persistence
 - [tasks] #002: Verified user_id data isolation boundary
+- [calendar] #003: Verified tactile Nunito design token consistency

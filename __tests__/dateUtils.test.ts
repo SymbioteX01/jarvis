@@ -4,4 +4,5 @@ import { addDays, addMinutesToHHMM, diffMinutes, getDayOfWeekISO, getGreetingFor
 describe('Date & Time Utilities', () => {
   it('adds days across month boundaries', () => { expect(addDays('2027-01-31', 1)).toBe('2027-02-01'); });
   it('subtracts days across year boundaries', () => { expect(addDays('2027-01-01', -1)).toBe('2026-12-31'); });
+  it('computes ISO day of week', () => { expect(getDayOfWeekISO('2027-01-04')).toBe(1); expect(getDayOfWeekISO('2027-01-10')).toBe(7); });
 });

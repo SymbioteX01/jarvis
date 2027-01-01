@@ -43,3 +43,4 @@
 - [pwa] #041: Verified server-side credential separation
 - [android-eas] #042: Verified cross-platform Android, iOS, and Web compatibility
 - [ios-compat] #043: Verified accessible 44px touch targets and high contrast
+- [integrations] #044: Verified clean build and export pipeline

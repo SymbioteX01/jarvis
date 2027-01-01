@@ -125,3 +125,4 @@
 - [calendar] #123: Verified tactile Nunito design token consistency
 - [scheduling] #124: Verified conflict detection and protected commitment guards
 - [timetable] #125: Verified error handling and empty-state rendering
+- [goals] #126: Verified responsive mobile and desktop layout rules

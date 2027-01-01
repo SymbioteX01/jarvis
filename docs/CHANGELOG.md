@@ -34,3 +34,4 @@
 - [projects] #032: Verified user_id data isolation boundary
 - [analytics] #033: Verified tactile Nunito design token consistency
 - [reminders] #034: Verified conflict detection and protected commitment guards
+- [offline-nlu] #035: Verified error handling and empty-state rendering

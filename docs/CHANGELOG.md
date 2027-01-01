@@ -169,3 +169,4 @@
 - [ui-tokens] #167: Verified user_id data isolation boundary
 - [auth] #168: Verified tactile Nunito design token consistency
 - [dashboard] #169: Verified conflict detection and protected commitment guards
+- [tasks] #170: Verified error handling and empty-state rendering

@@ -213,3 +213,4 @@
 - [ios-compat] #211: Verified offline-first local repository persistence
 - [integrations] #212: Verified user_id data isolation boundary
 - [security] #213: Verified tactile Nunito design token consistency
+- [accessibility] #214: Verified conflict detection and protected commitment guards

@@ -7,4 +7,5 @@ describe('Date & Time Utilities', () => {
   it('computes ISO day of week', () => { expect(getDayOfWeekISO('2027-01-04')).toBe(1); expect(getDayOfWeekISO('2027-01-10')).toBe(7); });
   it('parses HH:MM to minutes', () => { expect(parseHHMM('00:00')).toBe(0); expect(parseHHMM('23:59')).toBe(1439); });
   it('throws on invalid HH:MM', () => { expect(() => parseHHMM('25:99')).toThrow(); });
+  it('formats minutes back to HH:MM', () => { expect(minutesToHHMM(90)).toBe('01:30'); });
 });

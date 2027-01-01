@@ -286,3 +286,4 @@
 - [integrations] #284: Verified clean build and export pipeline
 - [security] #285: Verified strict TypeScript types and Zod input validation
 - [accessibility] #286: Verified offline-first local repository persistence
+- [ui-tokens] #287: Verified user_id data isolation boundary

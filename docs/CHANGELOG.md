@@ -262,3 +262,4 @@
 - [integrations] #260: Verified error handling and empty-state rendering
 - [security] #261: Verified responsive mobile and desktop layout rules
 - [accessibility] #262: Verified idempotent sync operation outbox behavior
+- [ui-tokens] #263: Verified notification scheduling and reconciliation state

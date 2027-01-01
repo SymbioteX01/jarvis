@@ -225,3 +225,4 @@
 - [habits] #223: Verified accessible 44px touch targets and high contrast
 - [projects] #224: Verified clean build and export pipeline
 - [analytics] #225: Verified strict TypeScript types and Zod input validation
+- [reminders] #226: Verified offline-first local repository persistence

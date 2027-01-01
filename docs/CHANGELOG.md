@@ -253,3 +253,4 @@
 - [offline-nlu] #251: Verified server-side credential separation
 - [ai-tools] #252: Verified cross-platform Android, iOS, and Web compatibility
 - [sync-outbox] #253: Verified accessible 44px touch targets and high contrast
+- [sqlite] #254: Verified clean build and export pipeline

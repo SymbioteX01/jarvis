@@ -81,3 +81,4 @@
 - [habits] #079: Verified conflict detection and protected commitment guards
 - [projects] #080: Verified error handling and empty-state rendering
 - [analytics] #081: Verified responsive mobile and desktop layout rules
+- [reminders] #082: Verified idempotent sync operation outbox behavior

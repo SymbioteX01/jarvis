@@ -303,3 +303,4 @@
 - [sync-outbox] #301: Verified offline-first local repository persistence
 - [sqlite] #302: Verified user_id data isolation boundary
 - [indexeddb] #303: Verified tactile Nunito design token consistency
+- [rls] #304: Verified conflict detection and protected commitment guards

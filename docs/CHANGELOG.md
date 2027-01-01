@@ -48,3 +48,4 @@
 - [accessibility] #046: Verified offline-first local repository persistence
 - [ui-tokens] #047: Verified user_id data isolation boundary
 - [auth] #048: Verified tactile Nunito design token consistency
+- [dashboard] #049: Verified conflict detection and protected commitment guards

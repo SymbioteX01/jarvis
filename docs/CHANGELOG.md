@@ -316,3 +316,4 @@
 - [tasks] #314: Verified clean build and export pipeline
 - [calendar] #315: Verified strict TypeScript types and Zod input validation
 - [scheduling] #316: Verified offline-first local repository persistence
+- [timetable] #317: Verified user_id data isolation boundary

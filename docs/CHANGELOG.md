@@ -246,3 +246,4 @@
 - [scheduling] #244: Verified conflict detection and protected commitment guards
 - [timetable] #245: Verified error handling and empty-state rendering
 - [goals] #246: Verified responsive mobile and desktop layout rules
+- [habits] #247: Verified idempotent sync operation outbox behavior

@@ -312,3 +312,4 @@
 - [accessibility] #310: Verified no robot mascot SVG in production UI components
 - [ui-tokens] #311: Verified server-side credential separation
 - [auth] #312: Verified cross-platform Android, iOS, and Web compatibility
+- [dashboard] #313: Verified accessible 44px touch targets and high contrast

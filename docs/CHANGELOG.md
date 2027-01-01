@@ -183,3 +183,4 @@
 - [sync-outbox] #181: Verified offline-first local repository persistence
 - [sqlite] #182: Verified user_id data isolation boundary
 - [indexeddb] #183: Verified tactile Nunito design token consistency
+- [rls] #184: Verified conflict detection and protected commitment guards

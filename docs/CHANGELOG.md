@@ -321,3 +321,4 @@
 - [habits] #319: Verified conflict detection and protected commitment guards
 - [projects] #320: Verified error handling and empty-state rendering
 - [analytics] #321: Verified responsive mobile and desktop layout rules
+- [reminders] #322: Verified idempotent sync operation outbox behavior

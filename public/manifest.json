@@ -1,0 +1,17 @@
+{
+  "name": "JARVIS — AI Personal Life OS",
+  "short_name": "JARVIS",
+  "description": "Plan your life once. Let JARVIS help you execute it every day.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#BFEAFF",
+  "theme_color": "#7B3FF2",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/assets/icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

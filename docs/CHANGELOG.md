@@ -237,3 +237,4 @@
 - [ios-compat] #235: Verified no robot mascot SVG in production UI components
 - [integrations] #236: Verified server-side credential separation
 - [security] #237: Verified cross-platform Android, iOS, and Web compatibility
+- [accessibility] #238: Verified accessible 44px touch targets and high contrast

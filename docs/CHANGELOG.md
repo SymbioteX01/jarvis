@@ -66,3 +66,4 @@
 - [rls] #064: Verified conflict detection and protected commitment guards
 - [pwa] #065: Verified error handling and empty-state rendering
 - [android-eas] #066: Verified responsive mobile and desktop layout rules
+- [ios-compat] #067: Verified idempotent sync operation outbox behavior

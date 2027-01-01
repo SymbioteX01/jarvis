@@ -138,3 +138,4 @@
 - [rls] #136: Verified offline-first local repository persistence
 - [pwa] #137: Verified user_id data isolation boundary
 - [android-eas] #138: Verified tactile Nunito design token consistency
+- [ios-compat] #139: Verified conflict detection and protected commitment guards

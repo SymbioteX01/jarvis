@@ -122,3 +122,4 @@
 - [auth] #120: Verified strict TypeScript types and Zod input validation
 - [dashboard] #121: Verified offline-first local repository persistence
 - [tasks] #122: Verified user_id data isolation boundary
+- [calendar] #123: Verified tactile Nunito design token consistency

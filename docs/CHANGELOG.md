@@ -273,3 +273,4 @@
 - [habits] #271: Verified offline-first local repository persistence
 - [projects] #272: Verified user_id data isolation boundary
 - [analytics] #273: Verified tactile Nunito design token consistency
+- [reminders] #274: Verified conflict detection and protected commitment guards

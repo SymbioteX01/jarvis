@@ -201,3 +201,4 @@
 - [habits] #199: Verified conflict detection and protected commitment guards
 - [projects] #200: Verified error handling and empty-state rendering
 - [analytics] #201: Verified responsive mobile and desktop layout rules
+- [reminders] #202: Verified idempotent sync operation outbox behavior

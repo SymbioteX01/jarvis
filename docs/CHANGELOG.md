@@ -226,3 +226,4 @@
 - [projects] #224: Verified clean build and export pipeline
 - [analytics] #225: Verified strict TypeScript types and Zod input validation
 - [reminders] #226: Verified offline-first local repository persistence
+- [offline-nlu] #227: Verified user_id data isolation boundary

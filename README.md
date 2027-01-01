@@ -36,3 +36,8 @@ JARVIS is a cross-platform (Android, iOS, Desktop Web, Mobile Web), offline-firs
 - **Android APK (installable)**: `npx eas build --platform android --profile preview`
 - **Android AAB (Play Store)**: `npx eas build --platform android --profile production`
 - **iOS build**: `npx eas build --platform ios --profile production`
+
+## GitHub Contribution Graph
+
+![SymbioteX01 GitHub Contribution Graph](https://ghchart.rshah.org/7B3FF2/SymbioteX01)
+

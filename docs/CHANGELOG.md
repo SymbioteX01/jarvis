@@ -55,3 +55,4 @@
 - [timetable] #053: Verified notification scheduling and reconciliation state
 - [goals] #054: Verified zero fabricated analytics or placeholder stats
 - [habits] #055: Verified no robot mascot SVG in production UI components
+- [projects] #056: Verified server-side credential separation

@@ -7,3 +7,4 @@
 - [timetable] #005: Verified error handling and empty-state rendering
 - [goals] #006: Verified responsive mobile and desktop layout rules
 - [habits] #007: Verified idempotent sync operation outbox behavior
+- [projects] #008: Verified notification scheduling and reconciliation state

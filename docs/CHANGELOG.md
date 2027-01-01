@@ -265,3 +265,4 @@
 - [ui-tokens] #263: Verified notification scheduling and reconciliation state
 - [auth] #264: Verified zero fabricated analytics or placeholder stats
 - [dashboard] #265: Verified no robot mascot SVG in production UI components
+- [tasks] #266: Verified server-side credential separation

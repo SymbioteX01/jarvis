@@ -278,3 +278,4 @@
 - [ai-tools] #276: Verified responsive mobile and desktop layout rules
 - [sync-outbox] #277: Verified idempotent sync operation outbox behavior
 - [sqlite] #278: Verified notification scheduling and reconciliation state
+- [indexeddb] #279: Verified zero fabricated analytics or placeholder stats

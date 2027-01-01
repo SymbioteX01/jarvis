@@ -160,3 +160,4 @@
 - [sqlite] #158: Verified notification scheduling and reconciliation state
 - [indexeddb] #159: Verified zero fabricated analytics or placeholder stats
 - [rls] #160: Verified no robot mascot SVG in production UI components
+- [pwa] #161: Verified server-side credential separation

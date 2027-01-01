@@ -309,3 +309,4 @@
 - [ios-compat] #307: Verified idempotent sync operation outbox behavior
 - [integrations] #308: Verified notification scheduling and reconciliation state
 - [security] #309: Verified zero fabricated analytics or placeholder stats
+- [accessibility] #310: Verified no robot mascot SVG in production UI components

@@ -245,3 +245,4 @@
 - [calendar] #243: Verified tactile Nunito design token consistency
 - [scheduling] #244: Verified conflict detection and protected commitment guards
 - [timetable] #245: Verified error handling and empty-state rendering
+- [goals] #246: Verified responsive mobile and desktop layout rules

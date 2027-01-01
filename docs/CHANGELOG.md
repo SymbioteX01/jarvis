@@ -78,3 +78,4 @@
 - [scheduling] #076: Verified offline-first local repository persistence
 - [timetable] #077: Verified user_id data isolation boundary
 - [goals] #078: Verified tactile Nunito design token consistency
+- [habits] #079: Verified conflict detection and protected commitment guards

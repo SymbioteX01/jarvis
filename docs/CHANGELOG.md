@@ -301,3 +301,4 @@
 - [offline-nlu] #299: Verified clean build and export pipeline
 - [ai-tools] #300: Verified strict TypeScript types and Zod input validation
 - [sync-outbox] #301: Verified offline-first local repository persistence
+- [sqlite] #302: Verified user_id data isolation boundary

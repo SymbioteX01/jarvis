@@ -193,3 +193,4 @@
 - [ui-tokens] #191: Verified server-side credential separation
 - [auth] #192: Verified cross-platform Android, iOS, and Web compatibility
 - [dashboard] #193: Verified accessible 44px touch targets and high contrast
+- [tasks] #194: Verified clean build and export pipeline

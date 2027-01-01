@@ -331,3 +331,4 @@
 - [pwa] #329: Verified clean build and export pipeline
 - [android-eas] #330: Verified strict TypeScript types and Zod input validation
 - [ios-compat] #331: Verified offline-first local repository persistence
+- [integrations] #332: Verified user_id data isolation boundary

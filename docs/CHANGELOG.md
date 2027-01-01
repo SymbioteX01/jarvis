@@ -103,3 +103,4 @@
 - [timetable] #101: Verified server-side credential separation
 - [goals] #102: Verified cross-platform Android, iOS, and Web compatibility
 - [habits] #103: Verified accessible 44px touch targets and high contrast
+- [projects] #104: Verified clean build and export pipeline

@@ -27,16 +27,18 @@ const DESKTOP_NAV = [
   { label: 'Settings', route: '/settings' },
 ] as const;
 
-function MobileTabBar({ state, navigation }: { state: { index: number; routes: { name: string }[] }; navigation: { navigate: (name: string) => void } }) {
+function MobileTabBar({ activeIndex }: { activeIndex: number }) {
+  const router = useRouter();
   return (
     <View style={styles.tabBarOuter}>
       <View style={[styles.tabBar, tactileSurface(Colors.white, Colors.purple, Radii.card)]}>
         {MOBILE_TABS.map((tab, idx) => {
-          const isFocused = state.index === idx;
+          const isFocused = activeIndex === idx;
+          const targetRoute = tab.name === 'index' ? '/(tabs)' : `/(tabs)/${tab.name}`;
           return (
             <Pressable
               key={tab.name}
-              onPress={() => navigation.navigate(tab.name)}
+              onPress={() => router.push(targetRoute as never)}
               accessibilityRole="tab"
               accessibilityState={{ selected: isFocused }}
               style={[styles.tabItem, isFocused && styles.tabItemActive]}
@@ -106,7 +108,7 @@ export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{ headerShown: false }}
-      tabBar={(props) => <MobileTabBar state={props.state} navigation={props.navigation} />}
+      tabBar={(props) => <MobileTabBar activeIndex={props.state.index} />}
     >
       <Tabs.Screen name="index" />
       <Tabs.Screen name="plan" />

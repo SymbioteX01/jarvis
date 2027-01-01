@@ -186,3 +186,4 @@
 - [rls] #184: Verified conflict detection and protected commitment guards
 - [pwa] #185: Verified error handling and empty-state rendering
 - [android-eas] #186: Verified responsive mobile and desktop layout rules
+- [ios-compat] #187: Verified idempotent sync operation outbox behavior

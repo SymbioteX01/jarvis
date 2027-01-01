@@ -40,3 +40,4 @@
 - [sqlite] #038: Verified notification scheduling and reconciliation state
 - [indexeddb] #039: Verified zero fabricated analytics or placeholder stats
 - [rls] #040: Verified no robot mascot SVG in production UI components
+- [pwa] #041: Verified server-side credential separation

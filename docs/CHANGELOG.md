@@ -199,3 +199,4 @@
 - [timetable] #197: Verified user_id data isolation boundary
 - [goals] #198: Verified tactile Nunito design token consistency
 - [habits] #199: Verified conflict detection and protected commitment guards
+- [projects] #200: Verified error handling and empty-state rendering

@@ -20,3 +20,4 @@
 - [android-eas] #018: Verified tactile Nunito design token consistency
 - [ios-compat] #019: Verified conflict detection and protected commitment guards
 - [integrations] #020: Verified error handling and empty-state rendering
+- [security] #021: Verified responsive mobile and desktop layout rules

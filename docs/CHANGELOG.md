@@ -166,3 +166,4 @@
 - [integrations] #164: Verified clean build and export pipeline
 - [security] #165: Verified strict TypeScript types and Zod input validation
 - [accessibility] #166: Verified offline-first local repository persistence
+- [ui-tokens] #167: Verified user_id data isolation boundary

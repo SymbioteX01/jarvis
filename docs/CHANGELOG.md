@@ -197,3 +197,4 @@
 - [calendar] #195: Verified strict TypeScript types and Zod input validation
 - [scheduling] #196: Verified offline-first local repository persistence
 - [timetable] #197: Verified user_id data isolation boundary
+- [goals] #198: Verified tactile Nunito design token consistency

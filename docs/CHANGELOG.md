@@ -118,3 +118,4 @@
 - [integrations] #116: Verified server-side credential separation
 - [security] #117: Verified cross-platform Android, iOS, and Web compatibility
 - [accessibility] #118: Verified accessible 44px touch targets and high contrast
+- [ui-tokens] #119: Verified clean build and export pipeline

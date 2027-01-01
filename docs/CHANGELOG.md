@@ -283,3 +283,4 @@
 - [pwa] #281: Verified server-side credential separation
 - [android-eas] #282: Verified cross-platform Android, iOS, and Web compatibility
 - [ios-compat] #283: Verified accessible 44px touch targets and high contrast
+- [integrations] #284: Verified clean build and export pipeline

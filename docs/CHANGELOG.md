@@ -105,3 +105,4 @@
 - [habits] #103: Verified accessible 44px touch targets and high contrast
 - [projects] #104: Verified clean build and export pipeline
 - [analytics] #105: Verified strict TypeScript types and Zod input validation
+- [reminders] #106: Verified offline-first local repository persistence

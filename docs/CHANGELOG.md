@@ -290,3 +290,4 @@
 - [auth] #288: Verified tactile Nunito design token consistency
 - [dashboard] #289: Verified conflict detection and protected commitment guards
 - [tasks] #290: Verified error handling and empty-state rendering
+- [calendar] #291: Verified responsive mobile and desktop layout rules

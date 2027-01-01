@@ -154,3 +154,4 @@
 - [projects] #152: Verified user_id data isolation boundary
 - [analytics] #153: Verified tactile Nunito design token consistency
 - [reminders] #154: Verified conflict detection and protected commitment guards
+- [offline-nlu] #155: Verified error handling and empty-state rendering

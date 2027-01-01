@@ -261,3 +261,4 @@
 - [ios-compat] #259: Verified conflict detection and protected commitment guards
 - [integrations] #260: Verified error handling and empty-state rendering
 - [security] #261: Verified responsive mobile and desktop layout rules
+- [accessibility] #262: Verified idempotent sync operation outbox behavior

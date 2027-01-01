@@ -86,3 +86,4 @@
 - [ai-tools] #084: Verified zero fabricated analytics or placeholder stats
 - [sync-outbox] #085: Verified no robot mascot SVG in production UI components
 - [sqlite] #086: Verified server-side credential separation
+- [indexeddb] #087: Verified cross-platform Android, iOS, and Web compatibility

@@ -46,3 +46,4 @@
 - [integrations] #044: Verified clean build and export pipeline
 - [security] #045: Verified strict TypeScript types and Zod input validation
 - [accessibility] #046: Verified offline-first local repository persistence
+- [ui-tokens] #047: Verified user_id data isolation boundary

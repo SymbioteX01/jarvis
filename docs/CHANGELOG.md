@@ -124,3 +124,4 @@
 - [tasks] #122: Verified user_id data isolation boundary
 - [calendar] #123: Verified tactile Nunito design token consistency
 - [scheduling] #124: Verified conflict detection and protected commitment guards
+- [timetable] #125: Verified error handling and empty-state rendering

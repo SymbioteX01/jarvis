@@ -171,3 +171,4 @@
 - [dashboard] #169: Verified conflict detection and protected commitment guards
 - [tasks] #170: Verified error handling and empty-state rendering
 - [calendar] #171: Verified responsive mobile and desktop layout rules
+- [scheduling] #172: Verified idempotent sync operation outbox behavior

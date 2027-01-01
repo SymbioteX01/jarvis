@@ -63,3 +63,4 @@
 - [sync-outbox] #061: Verified offline-first local repository persistence
 - [sqlite] #062: Verified user_id data isolation boundary
 - [indexeddb] #063: Verified tactile Nunito design token consistency
+- [rls] #064: Verified conflict detection and protected commitment guards

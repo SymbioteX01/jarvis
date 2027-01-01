@@ -223,3 +223,4 @@
 - [timetable] #221: Verified server-side credential separation
 - [goals] #222: Verified cross-platform Android, iOS, and Web compatibility
 - [habits] #223: Verified accessible 44px touch targets and high contrast
+- [projects] #224: Verified clean build and export pipeline

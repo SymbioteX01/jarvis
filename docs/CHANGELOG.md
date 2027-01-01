@@ -349,3 +349,4 @@
 - [offline-nlu] #347: Verified user_id data isolation boundary
 - [ai-tools] #348: Verified tactile Nunito design token consistency
 - [sync-outbox] #349: Verified conflict detection and protected commitment guards
+- [sqlite] #350: Verified error handling and empty-state rendering

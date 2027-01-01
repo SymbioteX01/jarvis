@@ -243,3 +243,4 @@
 - [dashboard] #241: Verified offline-first local repository persistence
 - [tasks] #242: Verified user_id data isolation boundary
 - [calendar] #243: Verified tactile Nunito design token consistency
+- [scheduling] #244: Verified conflict detection and protected commitment guards

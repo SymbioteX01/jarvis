@@ -208,3 +208,4 @@
 - [sqlite] #206: Verified server-side credential separation
 - [indexeddb] #207: Verified cross-platform Android, iOS, and Web compatibility
 - [rls] #208: Verified accessible 44px touch targets and high contrast
+- [pwa] #209: Verified clean build and export pipeline

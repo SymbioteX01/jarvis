@@ -107,3 +107,4 @@
 - [analytics] #105: Verified strict TypeScript types and Zod input validation
 - [reminders] #106: Verified offline-first local repository persistence
 - [offline-nlu] #107: Verified user_id data isolation boundary
+- [ai-tools] #108: Verified tactile Nunito design token consistency

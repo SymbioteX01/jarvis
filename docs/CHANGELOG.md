@@ -64,3 +64,4 @@
 - [sqlite] #062: Verified user_id data isolation boundary
 - [indexeddb] #063: Verified tactile Nunito design token consistency
 - [rls] #064: Verified conflict detection and protected commitment guards
+- [pwa] #065: Verified error handling and empty-state rendering

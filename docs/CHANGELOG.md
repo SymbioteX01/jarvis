@@ -38,3 +38,4 @@
 - [ai-tools] #036: Verified responsive mobile and desktop layout rules
 - [sync-outbox] #037: Verified idempotent sync operation outbox behavior
 - [sqlite] #038: Verified notification scheduling and reconciliation state
+- [indexeddb] #039: Verified zero fabricated analytics or placeholder stats

@@ -94,3 +94,4 @@
 - [integrations] #092: Verified user_id data isolation boundary
 - [security] #093: Verified tactile Nunito design token consistency
 - [accessibility] #094: Verified conflict detection and protected commitment guards
+- [ui-tokens] #095: Verified error handling and empty-state rendering

@@ -335,3 +335,4 @@
 - [security] #333: Verified tactile Nunito design token consistency
 - [accessibility] #334: Verified conflict detection and protected commitment guards
 - [ui-tokens] #335: Verified error handling and empty-state rendering
+- [auth] #336: Verified responsive mobile and desktop layout rules

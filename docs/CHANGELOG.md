@@ -74,3 +74,4 @@
 - [auth] #072: Verified cross-platform Android, iOS, and Web compatibility
 - [dashboard] #073: Verified accessible 44px touch targets and high contrast
 - [tasks] #074: Verified clean build and export pipeline
+- [calendar] #075: Verified strict TypeScript types and Zod input validation

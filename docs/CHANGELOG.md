@@ -249,3 +249,4 @@
 - [habits] #247: Verified idempotent sync operation outbox behavior
 - [projects] #248: Verified notification scheduling and reconciliation state
 - [analytics] #249: Verified zero fabricated analytics or placeholder stats
+- [reminders] #250: Verified no robot mascot SVG in production UI components

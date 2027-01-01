@@ -83,3 +83,4 @@
 - [analytics] #081: Verified responsive mobile and desktop layout rules
 - [reminders] #082: Verified idempotent sync operation outbox behavior
 - [offline-nlu] #083: Verified notification scheduling and reconciliation state
+- [ai-tools] #084: Verified zero fabricated analytics or placeholder stats

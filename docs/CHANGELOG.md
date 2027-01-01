@@ -346,3 +346,4 @@
 - [projects] #344: Verified clean build and export pipeline
 - [analytics] #345: Verified strict TypeScript types and Zod input validation
 - [reminders] #346: Verified offline-first local repository persistence
+- [offline-nlu] #347: Verified user_id data isolation boundary

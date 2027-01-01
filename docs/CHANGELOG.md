@@ -188,3 +188,4 @@
 - [android-eas] #186: Verified responsive mobile and desktop layout rules
 - [ios-compat] #187: Verified idempotent sync operation outbox behavior
 - [integrations] #188: Verified notification scheduling and reconciliation state
+- [security] #189: Verified zero fabricated analytics or placeholder stats

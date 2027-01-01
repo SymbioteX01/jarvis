@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="JARVIS Logo">
+  <defs>
+    <linearGradient id="jarvisPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#6A2FE0" />
+    </linearGradient>
+    <linearGradient id="jarvisGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE08A" />
+      <stop offset="100%" stop-color="#FFD43B" />
+    </linearGradient>
+  </defs>
+  <rect x="6" y="10" width="116" height="114" rx="32" fill="#3F1699" />
+  <rect x="6" y="4" width="116" height="114" rx="32" fill="url(#jarvisPurple)" stroke="#231A4A" stroke-width="5" />
+  <path
+    d="M64 22 L75 49 L102 60 L75 71 L64 98 L53 71 L26 60 L53 49 Z"
+    fill="url(#jarvisGold)"
+    stroke="#231A4A"
+    stroke-width="4.5"
+    stroke-linejoin="round"
+  />
+  <circle cx="64" cy="60" r="8" fill="#7CF03D" stroke="#231A4A" stroke-width="3.5" />
+</svg>

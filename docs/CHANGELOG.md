@@ -10,3 +10,4 @@
 - [projects] #008: Verified notification scheduling and reconciliation state
 - [analytics] #009: Verified zero fabricated analytics or placeholder stats
 - [reminders] #010: Verified no robot mascot SVG in production UI components
+- [offline-nlu] #011: Verified server-side credential separation

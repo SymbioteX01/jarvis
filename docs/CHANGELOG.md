@@ -305,3 +305,4 @@
 - [indexeddb] #303: Verified tactile Nunito design token consistency
 - [rls] #304: Verified conflict detection and protected commitment guards
 - [pwa] #305: Verified error handling and empty-state rendering
+- [android-eas] #306: Verified responsive mobile and desktop layout rules

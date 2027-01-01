@@ -323,3 +323,4 @@
 - [analytics] #321: Verified responsive mobile and desktop layout rules
 - [reminders] #322: Verified idempotent sync operation outbox behavior
 - [offline-nlu] #323: Verified notification scheduling and reconciliation state
+- [ai-tools] #324: Verified zero fabricated analytics or placeholder stats

@@ -204,3 +204,4 @@
 - [reminders] #202: Verified idempotent sync operation outbox behavior
 - [offline-nlu] #203: Verified notification scheduling and reconciliation state
 - [ai-tools] #204: Verified zero fabricated analytics or placeholder stats
+- [sync-outbox] #205: Verified no robot mascot SVG in production UI components

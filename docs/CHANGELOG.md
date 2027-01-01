@@ -194,3 +194,4 @@
 - [auth] #192: Verified cross-platform Android, iOS, and Web compatibility
 - [dashboard] #193: Verified accessible 44px touch targets and high contrast
 - [tasks] #194: Verified clean build and export pipeline
+- [calendar] #195: Verified strict TypeScript types and Zod input validation

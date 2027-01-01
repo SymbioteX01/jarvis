@@ -113,3 +113,4 @@
 - [indexeddb] #111: Verified responsive mobile and desktop layout rules
 - [rls] #112: Verified idempotent sync operation outbox behavior
 - [pwa] #113: Verified notification scheduling and reconciliation state
+- [android-eas] #114: Verified zero fabricated analytics or placeholder stats

@@ -61,3 +61,4 @@
 - [offline-nlu] #059: Verified clean build and export pipeline
 - [ai-tools] #060: Verified strict TypeScript types and Zod input validation
 - [sync-outbox] #061: Verified offline-first local repository persistence
+- [sqlite] #062: Verified user_id data isolation boundary

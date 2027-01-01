@@ -178,3 +178,4 @@
 - [projects] #176: Verified server-side credential separation
 - [analytics] #177: Verified cross-platform Android, iOS, and Web compatibility
 - [reminders] #178: Verified accessible 44px touch targets and high contrast
+- [offline-nlu] #179: Verified clean build and export pipeline

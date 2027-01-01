@@ -172,3 +172,4 @@
 - [tasks] #170: Verified error handling and empty-state rendering
 - [calendar] #171: Verified responsive mobile and desktop layout rules
 - [scheduling] #172: Verified idempotent sync operation outbox behavior
+- [timetable] #173: Verified notification scheduling and reconciliation state

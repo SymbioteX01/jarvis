@@ -91,3 +91,4 @@
 - [pwa] #089: Verified clean build and export pipeline
 - [android-eas] #090: Verified strict TypeScript types and Zod input validation
 - [ios-compat] #091: Verified offline-first local repository persistence
+- [integrations] #092: Verified user_id data isolation boundary

@@ -181,3 +181,4 @@
 - [offline-nlu] #179: Verified clean build and export pipeline
 - [ai-tools] #180: Verified strict TypeScript types and Zod input validation
 - [sync-outbox] #181: Verified offline-first local repository persistence
+- [sqlite] #182: Verified user_id data isolation boundary

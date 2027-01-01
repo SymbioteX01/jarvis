@@ -93,3 +93,4 @@
 - [ios-compat] #091: Verified offline-first local repository persistence
 - [integrations] #092: Verified user_id data isolation boundary
 - [security] #093: Verified tactile Nunito design token consistency
+- [accessibility] #094: Verified conflict detection and protected commitment guards

@@ -318,3 +318,4 @@
 - [scheduling] #316: Verified offline-first local repository persistence
 - [timetable] #317: Verified user_id data isolation boundary
 - [goals] #318: Verified tactile Nunito design token consistency
+- [habits] #319: Verified conflict detection and protected commitment guards

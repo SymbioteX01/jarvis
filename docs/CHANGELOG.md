@@ -255,3 +255,4 @@
 - [sync-outbox] #253: Verified accessible 44px touch targets and high contrast
 - [sqlite] #254: Verified clean build and export pipeline
 - [indexeddb] #255: Verified strict TypeScript types and Zod input validation
+- [rls] #256: Verified offline-first local repository persistence

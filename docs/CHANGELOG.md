@@ -69,3 +69,4 @@
 - [ios-compat] #067: Verified idempotent sync operation outbox behavior
 - [integrations] #068: Verified notification scheduling and reconciliation state
 - [security] #069: Verified zero fabricated analytics or placeholder stats
+- [accessibility] #070: Verified no robot mascot SVG in production UI components

@@ -189,3 +189,4 @@
 - [ios-compat] #187: Verified idempotent sync operation outbox behavior
 - [integrations] #188: Verified notification scheduling and reconciliation state
 - [security] #189: Verified zero fabricated analytics or placeholder stats
+- [accessibility] #190: Verified no robot mascot SVG in production UI components

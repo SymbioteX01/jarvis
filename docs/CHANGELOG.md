@@ -285,3 +285,4 @@
 - [ios-compat] #283: Verified accessible 44px touch targets and high contrast
 - [integrations] #284: Verified clean build and export pipeline
 - [security] #285: Verified strict TypeScript types and Zod input validation
+- [accessibility] #286: Verified offline-first local repository persistence

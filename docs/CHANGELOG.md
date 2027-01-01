@@ -162,3 +162,4 @@
 - [rls] #160: Verified no robot mascot SVG in production UI components
 - [pwa] #161: Verified server-side credential separation
 - [android-eas] #162: Verified cross-platform Android, iOS, and Web compatibility
+- [ios-compat] #163: Verified accessible 44px touch targets and high contrast

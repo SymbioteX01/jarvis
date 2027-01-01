@@ -10,4 +10,5 @@ describe('Date & Time Utilities', () => {
   it('formats minutes back to HH:MM', () => { expect(minutesToHHMM(90)).toBe('01:30'); });
   it('adds minutes to HH:MM', () => { expect(addMinutesToHHMM('23:30', 45)).toBe('00:15'); });
   it('computes diffMinutes', () => { expect(diffMinutes('09:00', '10:30')).toBe(90); });
+  it('returns 7 days for getWeekDates', () => { expect(getWeekDates('2027-01-07')).toHaveLength(7); });
 });

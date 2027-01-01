@@ -121,3 +121,4 @@
 - [ui-tokens] #119: Verified clean build and export pipeline
 - [auth] #120: Verified strict TypeScript types and Zod input validation
 - [dashboard] #121: Verified offline-first local repository persistence
+- [tasks] #122: Verified user_id data isolation boundary

@@ -256,3 +256,4 @@
 - [sqlite] #254: Verified clean build and export pipeline
 - [indexeddb] #255: Verified strict TypeScript types and Zod input validation
 - [rls] #256: Verified offline-first local repository persistence
+- [pwa] #257: Verified user_id data isolation boundary

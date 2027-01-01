@@ -31,3 +31,4 @@
 - [timetable] #029: Verified clean build and export pipeline
 - [goals] #030: Verified strict TypeScript types and Zod input validation
 - [habits] #031: Verified offline-first local repository persistence
+- [projects] #032: Verified user_id data isolation boundary

@@ -220,3 +220,4 @@
 - [tasks] #218: Verified notification scheduling and reconciliation state
 - [calendar] #219: Verified zero fabricated analytics or placeholder stats
 - [scheduling] #220: Verified no robot mascot SVG in production UI components
+- [timetable] #221: Verified server-side credential separation

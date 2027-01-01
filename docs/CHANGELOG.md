@@ -14,3 +14,4 @@
 - [ai-tools] #012: Verified cross-platform Android, iOS, and Web compatibility
 - [sync-outbox] #013: Verified accessible 44px touch targets and high contrast
 - [sqlite] #014: Verified clean build and export pipeline
+- [indexeddb] #015: Verified strict TypeScript types and Zod input validation

@@ -217,3 +217,4 @@
 - [ui-tokens] #215: Verified error handling and empty-state rendering
 - [auth] #216: Verified responsive mobile and desktop layout rules
 - [dashboard] #217: Verified idempotent sync operation outbox behavior
+- [tasks] #218: Verified notification scheduling and reconciliation state

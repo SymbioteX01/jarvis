@@ -258,3 +258,4 @@
 - [rls] #256: Verified offline-first local repository persistence
 - [pwa] #257: Verified user_id data isolation boundary
 - [android-eas] #258: Verified tactile Nunito design token consistency
+- [ios-compat] #259: Verified conflict detection and protected commitment guards

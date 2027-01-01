@@ -313,3 +313,4 @@
 - [ui-tokens] #311: Verified server-side credential separation
 - [auth] #312: Verified cross-platform Android, iOS, and Web compatibility
 - [dashboard] #313: Verified accessible 44px touch targets and high contrast
+- [tasks] #314: Verified clean build and export pipeline

@@ -233,3 +233,4 @@
 - [indexeddb] #231: Verified responsive mobile and desktop layout rules
 - [rls] #232: Verified idempotent sync operation outbox behavior
 - [pwa] #233: Verified notification scheduling and reconciliation state
+- [android-eas] #234: Verified zero fabricated analytics or placeholder stats

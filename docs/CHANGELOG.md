@@ -129,3 +129,4 @@
 - [habits] #127: Verified idempotent sync operation outbox behavior
 - [projects] #128: Verified notification scheduling and reconciliation state
 - [analytics] #129: Verified zero fabricated analytics or placeholder stats
+- [reminders] #130: Verified no robot mascot SVG in production UI components

@@ -328,3 +328,4 @@
 - [sqlite] #326: Verified server-side credential separation
 - [indexeddb] #327: Verified cross-platform Android, iOS, and Web compatibility
 - [rls] #328: Verified accessible 44px touch targets and high contrast
+- [pwa] #329: Verified clean build and export pipeline

@@ -42,3 +42,4 @@
 - [rls] #040: Verified no robot mascot SVG in production UI components
 - [pwa] #041: Verified server-side credential separation
 - [android-eas] #042: Verified cross-platform Android, iOS, and Web compatibility
+- [ios-compat] #043: Verified accessible 44px touch targets and high contrast

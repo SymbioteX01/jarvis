@@ -163,3 +163,4 @@
 - [pwa] #161: Verified server-side credential separation
 - [android-eas] #162: Verified cross-platform Android, iOS, and Web compatibility
 - [ios-compat] #163: Verified accessible 44px touch targets and high contrast
+- [integrations] #164: Verified clean build and export pipeline

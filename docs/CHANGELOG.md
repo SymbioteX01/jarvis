@@ -298,3 +298,4 @@
 - [projects] #296: Verified server-side credential separation
 - [analytics] #297: Verified cross-platform Android, iOS, and Web compatibility
 - [reminders] #298: Verified accessible 44px touch targets and high contrast
+- [offline-nlu] #299: Verified clean build and export pipeline

@@ -27,3 +27,4 @@
 - [dashboard] #025: Verified no robot mascot SVG in production UI components
 - [tasks] #026: Verified server-side credential separation
 - [calendar] #027: Verified cross-platform Android, iOS, and Web compatibility
+- [scheduling] #028: Verified accessible 44px touch targets and high contrast

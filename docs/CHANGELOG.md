@@ -142,3 +142,4 @@
 - [integrations] #140: Verified error handling and empty-state rendering
 - [security] #141: Verified responsive mobile and desktop layout rules
 - [accessibility] #142: Verified idempotent sync operation outbox behavior
+- [ui-tokens] #143: Verified notification scheduling and reconciliation state

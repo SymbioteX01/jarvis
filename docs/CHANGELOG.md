@@ -159,3 +159,4 @@
 - [sync-outbox] #157: Verified idempotent sync operation outbox behavior
 - [sqlite] #158: Verified notification scheduling and reconciliation state
 - [indexeddb] #159: Verified zero fabricated analytics or placeholder stats
+- [rls] #160: Verified no robot mascot SVG in production UI components

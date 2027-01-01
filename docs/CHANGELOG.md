@@ -351,3 +351,4 @@
 - [sync-outbox] #349: Verified conflict detection and protected commitment guards
 - [sqlite] #350: Verified error handling and empty-state rendering
 - [indexeddb] #351: Verified responsive mobile and desktop layout rules
+- [rls] #352: Verified idempotent sync operation outbox behavior

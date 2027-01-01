@@ -127,3 +127,4 @@
 - [timetable] #125: Verified error handling and empty-state rendering
 - [goals] #126: Verified responsive mobile and desktop layout rules
 - [habits] #127: Verified idempotent sync operation outbox behavior
+- [projects] #128: Verified notification scheduling and reconciliation state

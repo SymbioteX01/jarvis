@@ -187,3 +187,4 @@
 - [pwa] #185: Verified error handling and empty-state rendering
 - [android-eas] #186: Verified responsive mobile and desktop layout rules
 - [ios-compat] #187: Verified idempotent sync operation outbox behavior
+- [integrations] #188: Verified notification scheduling and reconciliation state

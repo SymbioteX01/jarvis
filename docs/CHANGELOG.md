@@ -210,3 +210,4 @@
 - [rls] #208: Verified accessible 44px touch targets and high contrast
 - [pwa] #209: Verified clean build and export pipeline
 - [android-eas] #210: Verified strict TypeScript types and Zod input validation
+- [ios-compat] #211: Verified offline-first local repository persistence

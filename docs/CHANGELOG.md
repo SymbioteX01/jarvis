@@ -75,3 +75,4 @@
 - [dashboard] #073: Verified accessible 44px touch targets and high contrast
 - [tasks] #074: Verified clean build and export pipeline
 - [calendar] #075: Verified strict TypeScript types and Zod input validation
+- [scheduling] #076: Verified offline-first local repository persistence

@@ -97,3 +97,4 @@
 - [ui-tokens] #095: Verified error handling and empty-state rendering
 - [auth] #096: Verified responsive mobile and desktop layout rules
 - [dashboard] #097: Verified idempotent sync operation outbox behavior
+- [tasks] #098: Verified notification scheduling and reconciliation state

@@ -330,3 +330,4 @@
 - [rls] #328: Verified accessible 44px touch targets and high contrast
 - [pwa] #329: Verified clean build and export pipeline
 - [android-eas] #330: Verified strict TypeScript types and Zod input validation
+- [ios-compat] #331: Verified offline-first local repository persistence

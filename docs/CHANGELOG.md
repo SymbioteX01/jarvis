@@ -320,3 +320,4 @@
 - [goals] #318: Verified tactile Nunito design token consistency
 - [habits] #319: Verified conflict detection and protected commitment guards
 - [projects] #320: Verified error handling and empty-state rendering
+- [analytics] #321: Verified responsive mobile and desktop layout rules

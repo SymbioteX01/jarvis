@@ -112,3 +112,4 @@
 - [sqlite] #110: Verified error handling and empty-state rendering
 - [indexeddb] #111: Verified responsive mobile and desktop layout rules
 - [rls] #112: Verified idempotent sync operation outbox behavior
+- [pwa] #113: Verified notification scheduling and reconciliation state

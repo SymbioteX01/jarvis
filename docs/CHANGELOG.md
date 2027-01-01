@@ -280,3 +280,4 @@
 - [sqlite] #278: Verified notification scheduling and reconciliation state
 - [indexeddb] #279: Verified zero fabricated analytics or placeholder stats
 - [rls] #280: Verified no robot mascot SVG in production UI components
+- [pwa] #281: Verified server-side credential separation

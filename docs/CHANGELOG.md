@@ -58,3 +58,4 @@
 - [projects] #056: Verified server-side credential separation
 - [analytics] #057: Verified cross-platform Android, iOS, and Web compatibility
 - [reminders] #058: Verified accessible 44px touch targets and high contrast
+- [offline-nlu] #059: Verified clean build and export pipeline

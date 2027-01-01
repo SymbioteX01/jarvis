@@ -314,3 +314,4 @@
 - [auth] #312: Verified cross-platform Android, iOS, and Web compatibility
 - [dashboard] #313: Verified accessible 44px touch targets and high contrast
 - [tasks] #314: Verified clean build and export pipeline
+- [calendar] #315: Verified strict TypeScript types and Zod input validation

@@ -96,3 +96,4 @@
 - [accessibility] #094: Verified conflict detection and protected commitment guards
 - [ui-tokens] #095: Verified error handling and empty-state rendering
 - [auth] #096: Verified responsive mobile and desktop layout rules
+- [dashboard] #097: Verified idempotent sync operation outbox behavior

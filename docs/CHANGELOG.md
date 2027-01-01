@@ -215,3 +215,4 @@
 - [security] #213: Verified tactile Nunito design token consistency
 - [accessibility] #214: Verified conflict detection and protected commitment guards
 - [ui-tokens] #215: Verified error handling and empty-state rendering
+- [auth] #216: Verified responsive mobile and desktop layout rules

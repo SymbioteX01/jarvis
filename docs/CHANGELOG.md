@@ -348,3 +348,4 @@
 - [reminders] #346: Verified offline-first local repository persistence
 - [offline-nlu] #347: Verified user_id data isolation boundary
 - [ai-tools] #348: Verified tactile Nunito design token consistency
+- [sync-outbox] #349: Verified conflict detection and protected commitment guards

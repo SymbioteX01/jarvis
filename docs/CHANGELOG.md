@@ -106,3 +106,4 @@
 - [projects] #104: Verified clean build and export pipeline
 - [analytics] #105: Verified strict TypeScript types and Zod input validation
 - [reminders] #106: Verified offline-first local repository persistence
+- [offline-nlu] #107: Verified user_id data isolation boundary

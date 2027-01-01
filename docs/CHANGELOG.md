@@ -30,3 +30,4 @@
 - [scheduling] #028: Verified accessible 44px touch targets and high contrast
 - [timetable] #029: Verified clean build and export pipeline
 - [goals] #030: Verified strict TypeScript types and Zod input validation
+- [habits] #031: Verified offline-first local repository persistence

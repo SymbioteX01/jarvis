@@ -311,3 +311,4 @@
 - [security] #309: Verified zero fabricated analytics or placeholder stats
 - [accessibility] #310: Verified no robot mascot SVG in production UI components
 - [ui-tokens] #311: Verified server-side credential separation
+- [auth] #312: Verified cross-platform Android, iOS, and Web compatibility

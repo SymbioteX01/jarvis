@@ -339,3 +339,4 @@
 - [dashboard] #337: Verified idempotent sync operation outbox behavior
 - [tasks] #338: Verified notification scheduling and reconciliation state
 - [calendar] #339: Verified zero fabricated analytics or placeholder stats
+- [scheduling] #340: Verified no robot mascot SVG in production UI components

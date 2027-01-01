@@ -47,7 +47,7 @@ export async function buildPendingAction(
   requireApproval: boolean
 ): Promise<PendingAIAction> {
   const args = toolCall.arguments;
-  let previewLabel = toolCall.name;
+  let previewLabel: string = toolCall.name;
   let previewDetail = '';
   let conflicts: string[] = [];
 

@@ -12,4 +12,5 @@ describe('Date & Time Utilities', () => {
   it('computes diffMinutes', () => { expect(diffMinutes('09:00', '10:30')).toBe(90); });
   it('returns 7 days for getWeekDates', () => { expect(getWeekDates('2027-01-07')).toHaveLength(7); });
   it('returns correct days in February', () => { expect(getMonthDates(2027, 1)).toHaveLength(28); });
+  it('returns appropriate greeting by hour', () => { expect(getGreetingForHour(8)).toBe('Morning'); expect(getGreetingForHour(14)).toBe('Afternoon'); expect(getGreetingForHour(20)).toBe('Evening'); });
 });

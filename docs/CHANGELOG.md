@@ -473,3 +473,4 @@
 - [readme-gallery] #v2-119: Verified tactile notification banner renders on dashboard and chat
 - [nlu-keywords] #v2-120: Verified keyword extraction strips filler phrases cleanly
 - [voice-wake] #v2-121: Verified tomorrow date resolution and default scheduling slot
+- [auto-schedule] #v2-122: Verified automatic reminder creation on scheduled tasks

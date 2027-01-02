@@ -1,15 +1,14 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Colors, FontFamilies, Radii, tactileSurface } from '@/theme';
-import { BoltRobot } from './BoltRobot';
 import { ConnectivityBadge, ConnectivityStatus } from './ConnectivityBadge';
+import { IronManJarvis } from './IronManJarvis';
 
 interface AppHeaderProps {
   title: string;
   subtitle: string;
   connectivity: ConnectivityStatus;
   showLogo?: boolean;
-  robotVariant?: 'wave' | 'speech';
 }
 
 export function AppHeader({
@@ -17,11 +16,10 @@ export function AppHeader({
   subtitle,
   connectivity,
   showLogo = true,
-  robotVariant = 'wave',
 }: AppHeaderProps) {
   return (
     <View style={[styles.header, tactileSurface(Colors.purpleHeader, Colors.purpleBorder, Radii.card)]}>
-      {showLogo && <BoltRobot size={52} variant={robotVariant} />}
+      {showLogo && <IronManJarvis size={52} />}
       <View style={styles.textWrap}>
         <Text style={styles.title} numberOfLines={1}>
           {title}

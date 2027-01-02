@@ -469,3 +469,4 @@
 - [ironman-mascot] #v2-115: Verified Done/Undo toggle updates event completion and profile XP
 - [apk-release] #v2-116: Verified Iron Man JARVIS mascot renders across header and assistant
 - [pwa-install] #v2-117: Verified GitHub Actions APK release workflow produces jarvis.apk
+- [offline-alerts] #v2-118: Verified Web Speech recognition and TTS Hi sir response

@@ -595,3 +595,4 @@
 - [voice-wake] #v2-241: Verified tomorrow date resolution and default scheduling slot
 - [auto-schedule] #v2-242: Verified automatic reminder creation on scheduled tasks
 - [reminder-engine] #v2-243: Verified Android notification channel initialization before scheduling
+- [android-channel] #v2-244: Verified 5-second test alert triggers offline local notification

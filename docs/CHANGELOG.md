@@ -518,3 +518,4 @@
 - [apk-release] #v2-164: Verified 5-second test alert triggers offline local notification
 - [pwa-install] #v2-165: Verified Done/Undo toggle updates event completion and profile XP
 - [offline-alerts] #v2-166: Verified Iron Man JARVIS mascot renders across header and assistant
+- [readme-gallery] #v2-167: Verified GitHub Actions APK release workflow produces jarvis.apk

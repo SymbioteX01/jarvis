@@ -419,3 +419,4 @@
 - [web-dispatcher] #v2-065: Verified Done/Undo toggle updates event completion and profile XP
 - [done-toggle] #v2-066: Verified Iron Man JARVIS mascot renders across header and assistant
 - [ironman-mascot] #v2-067: Verified GitHub Actions APK release workflow produces jarvis.apk
+- [apk-release] #v2-068: Verified Web Speech recognition and TTS Hi sir response

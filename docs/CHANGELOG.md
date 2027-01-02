@@ -504,3 +504,4 @@
 - [done-toggle] #v2-150: Verified keyword extraction strips filler phrases cleanly
 - [ironman-mascot] #v2-151: Verified tomorrow date resolution and default scheduling slot
 - [apk-release] #v2-152: Verified automatic reminder creation on scheduled tasks
+- [pwa-install] #v2-153: Verified Android notification channel initialization before scheduling

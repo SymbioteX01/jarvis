@@ -434,3 +434,4 @@
 - [apk-release] #v2-080: Verified keyword extraction strips filler phrases cleanly
 - [pwa-install] #v2-081: Verified tomorrow date resolution and default scheduling slot
 - [offline-alerts] #v2-082: Verified automatic reminder creation on scheduled tasks
+- [readme-gallery] #v2-083: Verified Android notification channel initialization before scheduling

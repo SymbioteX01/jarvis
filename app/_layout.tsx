@@ -1,3 +1,4 @@
+import 'react-native-get-random-values';
 import {
   Nunito_700Bold,
   Nunito_800ExtraBold,
@@ -37,7 +38,21 @@ function AuthAndSyncGate() {
   const router = useRouter();
 
   useEffect(() => {
-    void getDataStore().then(() => hydrate());
+    let active = true;
+    const boot = async () => {
+      try {
+        await getDataStore();
+      } catch (err) {
+        console.warn('Local store init warning:', err);
+      }
+      if (active) {
+        await hydrate();
+      }
+    };
+    void boot();
+    return () => {
+      active = false;
+    };
   }, [hydrate]);
 
   // Monitor web connectivity transitions
@@ -128,13 +143,13 @@ function AuthAndSyncGate() {
 }
 
 export default function RootLayout() {
-  const [fontsLoaded] = useFonts({
+  const [fontsLoaded, fontError] = useFonts({
     Nunito_700Bold,
     Nunito_800ExtraBold,
     Nunito_900Black,
   });
 
-  if (!fontsLoaded && Platform.OS !== 'web') {
+  if (!fontsLoaded && !fontError && Platform.OS !== 'web') {
     return (
       <View style={styles.loader}>
         <ActivityIndicator size="large" color={Colors.purple} />

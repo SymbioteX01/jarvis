@@ -23,11 +23,20 @@ export async function getDataStore(): Promise<IDataStore> {
     } else {
       storeSingleton = new MemoryDataStore();
     }
-  } else {
-    storeSingleton = new SqliteDataStore();
+    await storeSingleton.init();
+    return storeSingleton;
   }
 
-  await storeSingleton.init();
+  try {
+    const sqlite = new SqliteDataStore();
+    await sqlite.init();
+    storeSingleton = sqlite;
+  } catch (err) {
+    console.warn('SQLite init failed, falling back to MemoryDataStore:', err);
+    storeSingleton = new MemoryDataStore();
+    await storeSingleton.init();
+  }
+
   return storeSingleton;
 }
 

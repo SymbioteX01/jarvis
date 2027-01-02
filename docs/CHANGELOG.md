@@ -489,3 +489,4 @@
 - [reminder-engine] #v2-135: Verified Done/Undo toggle updates event completion and profile XP
 - [android-channel] #v2-136: Verified Iron Man JARVIS mascot renders across header and assistant
 - [web-dispatcher] #v2-137: Verified GitHub Actions APK release workflow produces jarvis.apk
+- [done-toggle] #v2-138: Verified Web Speech recognition and TTS Hi sir response

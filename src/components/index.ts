@@ -1,5 +1,6 @@
 export * from './GradientBackground';
 export * from './JarvisLogo';
+export * from './IronManJarvis';
 export * from './BoltRobot';
 export * from './ConnectivityBadge';
 export * from './AppHeader';

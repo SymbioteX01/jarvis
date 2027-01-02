@@ -1,9 +1,11 @@
 import { v4 as uuidv4 } from 'uuid';
-import { addDays, getDayOfWeekISO, toISODateString } from '@/domain/dateUtils';
+import { addDays, addMinutesToHHMM, getDayOfWeekISO, toISODateString } from '@/domain/dateUtils';
 import { AIToolCall } from '@/types';
 
 export interface OfflineParseResult {
   intent:
+    | 'greeting'
+    | 'schedule_and_remind'
     | 'create_task'
     | 'complete_task'
     | 'list_tasks'
@@ -50,7 +52,6 @@ export function extractDateFromText(text: string, referenceDateStr: string = toI
 }
 
 export function extractTimeFromText(text: string): string | null {
-  // Matches "7 pm", "7:30 pm", "19:00", "at 4 PM"
   const m12 = /\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/i.exec(text);
   if (m12) {
     let h = Number(m12[1]);
@@ -70,9 +71,19 @@ export function extractTimeFromText(text: string): string | null {
   return null;
 }
 
+function cleanCommandText(text: string): string {
+  return text
+    .replace(/^(hey|hi|hello)?\s*jarvis[,.\s]*/i, '')
+    .replace(/\b(please|kindly)\b/gi, '')
+    .replace(/\b(note down|write down|remember|schedule|add|create)\s+(this thing|that|a|my|for)?\s*/gi, '')
+    .replace(/\b(i wanted to have a schedule for|i want to|i need to)\s+/gi, '')
+    .replace(/\b(today|tomorrow|yesterday|at\s+\d+(:\d+)?\s*(am|pm)?)\b/gi, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 /**
- * Deterministic offline NLU parser.
- * Never claims cloud AI availability; handles core task, reminder, goal, and schedule intents locally.
+ * Deterministic offline NLU parser & wake-greeting handler.
  */
 export function parseOfflineIntent(
   message: string,
@@ -83,18 +94,25 @@ export function parseOfflineIntent(
   const extractedDate = extractDateFromText(trimmed, referenceDateStr);
   const extractedTime = extractTimeFromText(trimmed);
 
+  // 0. Wake word / greeting ("Hi JARVIS", "Hey JARVIS", "Hello JARVIS")
+  if (/^(hi|hey|hello|yo|good morning|good afternoon|good evening)?\s*jarvis[!?.]*$/i.test(lower)) {
+    return {
+      intent: 'greeting',
+      toolCall: null,
+      missingFields: [],
+      clarificationPrompt: null,
+      replyText: 'Hi sir. I am listening—what would you like me to note down or schedule?',
+    };
+  }
+
   // 1. Query weekly goals
   if (/(how many|show|check|what).*(goal|goals)/i.test(lower)) {
     return {
       intent: 'query_goals',
-      toolCall: {
-        id: uuidv4(),
-        name: 'query_goals',
-        arguments: {},
-      },
+      toolCall: { id: uuidv4(), name: 'query_goals', arguments: {} },
       missingFields: [],
       clarificationPrompt: null,
-      replyText: 'Checking your saved goals locally...',
+      replyText: 'Checking your saved goals, sir...',
     };
   }
 
@@ -109,7 +127,7 @@ export function parseOfflineIntent(
       },
       missingFields: [],
       clarificationPrompt: null,
-      replyText: `Looking up your plan for ${extractedDate ?? referenceDateStr}...`,
+      replyText: `Looking up your plan for ${extractedDate ?? referenceDateStr}, sir...`,
     };
   }
 
@@ -121,20 +139,16 @@ export function parseOfflineIntent(
         intent: 'complete_task',
         toolCall: null,
         missingFields: ['title'],
-        clarificationPrompt: 'Which task would you like me to mark as completed?',
-        replyText: 'Which task would you like me to mark as completed?',
+        clarificationPrompt: 'Which task would you like me to mark as completed, sir?',
+        replyText: 'Which task would you like me to mark as completed, sir?',
       };
     }
     return {
       intent: 'complete_task',
-      toolCall: {
-        id: uuidv4(),
-        name: 'complete_task',
-        arguments: { titleQuery: title },
-      },
+      toolCall: { id: uuidv4(), name: 'complete_task', arguments: { titleQuery: title } },
       missingFields: [],
       clarificationPrompt: null,
-      replyText: `Looking for "${title}" to mark complete...`,
+      replyText: `Marking "${title}" complete, sir...`,
     };
   }
 
@@ -149,8 +163,8 @@ export function parseOfflineIntent(
         intent: 'reschedule_event',
         toolCall: null,
         missingFields: ['date_or_time'],
-        clarificationPrompt: `When should I move "${cleaned || 'that activity'}" to?`,
-        replyText: `Please specify a new day or time for "${cleaned || 'that activity'}".`,
+        clarificationPrompt: `When should I move "${cleaned || 'that activity'}" to, sir?`,
+        replyText: `Please specify a new day or time for "${cleaned || 'that activity'}", sir.`,
       };
     }
     return {
@@ -166,11 +180,39 @@ export function parseOfflineIntent(
       },
       missingFields: [],
       clarificationPrompt: null,
-      replyText: `Preparing to move "${cleaned || 'session'}" to ${extractedDate ?? referenceDateStr}${extractedTime ? ` at ${extractedTime}` : ''}.`,
+      replyText: `Preparing to move "${cleaned || 'session'}" to ${extractedDate ?? referenceDateStr}${extractedTime ? ` at ${extractedTime}` : ''}, sir.`,
     };
   }
 
-  // 5. Create reminder
+  // 5. Note down / Meeting / Office Visit + Automatic Reminder Notification
+  if (/\b(note down|write down|meeting|visit|office|appointment|sir)\b/i.test(lower)) {
+    const targetDate = extractedDate ?? referenceDateStr;
+    const targetTime = extractedTime ?? '10:00';
+    const endTime = addMinutesToHHMM(targetTime, 30);
+    const cleanedTitle = cleanCommandText(trimmed) || 'Meeting / Visit';
+    const locationMatch = /\b(office|room\s+\w+|lab\s+\w+)\b/i.exec(trimmed);
+
+    return {
+      intent: 'schedule_and_remind',
+      toolCall: {
+        id: uuidv4(),
+        name: 'schedule_and_remind',
+        arguments: {
+          title: cleanedTitle.charAt(0).toUpperCase() + cleanedTitle.slice(1),
+          event_date: targetDate,
+          start_time: targetTime,
+          end_time: endTime,
+          location: locationMatch ? locationMatch[0] : '',
+          trigger_at: `${targetDate}T${targetTime}:00`,
+        },
+      },
+      missingFields: [],
+      clarificationPrompt: null,
+      replyText: `Noted, sir. Scheduled "${cleanedTitle}" on ${targetDate} at ${targetTime} with a reminder notification.`,
+    };
+  }
+
+  // 6. Create reminder
   if (/\b(remind me|reminder)\b/i.test(lower)) {
     const title = trimmed
       .replace(/.*?\bremind me\s+(to|about)?\s*/i, '')
@@ -181,8 +223,8 @@ export function parseOfflineIntent(
         intent: 'create_reminder',
         toolCall: null,
         missingFields: ['title'],
-        clarificationPrompt: 'What should I remind you about?',
-        replyText: 'What should I remind you about?',
+        clarificationPrompt: 'What should I remind you about, sir?',
+        replyText: 'What should I remind you about, sir?',
       };
     }
     const targetDate = extractedDate ?? referenceDateStr;
@@ -199,15 +241,13 @@ export function parseOfflineIntent(
       },
       missingFields: [],
       clarificationPrompt: null,
-      replyText: `Prepared reminder: "${title}" on ${targetDate} at ${targetTime}.`,
+      replyText: `Prepared reminder: "${title}" on ${targetDate} at ${targetTime}, sir.`,
     };
   }
 
-  // 6. Create goal
+  // 7. Create goal
   if (/\b(goal|target)\b/i.test(lower) && /\b(create|add|set|new)\b/i.test(lower)) {
-    const title = trimmed
-      .replace(/\b(create|add|set|new|a|my|goal|target)\b/gi, '')
-      .trim();
+    const title = trimmed.replace(/\b(create|add|set|new|a|my|goal|target)\b/gi, '').trim();
     return {
       intent: 'create_goal',
       toolCall: {
@@ -221,11 +261,11 @@ export function parseOfflineIntent(
       },
       missingFields: [],
       clarificationPrompt: null,
-      replyText: `Prepared goal: "${title || 'New Goal'}".`,
+      replyText: `Prepared goal: "${title || 'New Goal'}", sir.`,
     };
   }
 
-  // 7. Create task / daily practice / assignment / submission
+  // 8. Create task / daily practice / assignment / submission
   if (
     /\b(create|add|schedule|practice|assignment|submission|study|task|solve|leetcode|dsa)\b/i.test(lower)
   ) {
@@ -265,6 +305,6 @@ export function parseOfflineIntent(
     missingFields: [],
     clarificationPrompt: null,
     replyText:
-      'I am currently in Offline NLU mode. I can create tasks, set reminders, complete tasks, reschedule sessions, and check today’s schedule or goals. Complex open-ended planning requires an internet connection.',
+      'I am in Offline NLU mode, sir. Say "Hi JARVIS", or ask me to note down a meeting, visit, task, or reminder with a time.',
   };
 }

@@ -552,3 +552,4 @@
 - [done-toggle] #v2-198: Verified Web Speech recognition and TTS Hi sir response
 - [ironman-mascot] #v2-199: Verified tactile notification banner renders on dashboard and chat
 - [apk-release] #v2-200: Verified keyword extraction strips filler phrases cleanly
+- [pwa-install] #v2-201: Verified tomorrow date resolution and default scheduling slot

@@ -13,10 +13,9 @@ An offline-first, cross-platform **AI Personal Life Operating System** built for
 <br />
 
 [![Live Site](https://img.shields.io/badge/Live%20Site-jarvis--lilac--ten--58.vercel.app-7B3FF2?style=for-the-badge&logo=vercel&logoColor=white)](https://jarvis-lilac-ten-58.vercel.app)
-[![Install App](https://img.shields.io/badge/Install%20App-PWA%20%26%20Android%20APK-FF4F9A?style=for-the-badge&logo=android&logoColor=white)](#install-jarvis-app)
-[![Tests](https://img.shields.io/badge/Tests-12%20Suites%20%C2%B7%2041%20Passed-1FA855?style=for-the-badge&logo=vitest&logoColor=white)](#testing-and-verification)
+[![Download APK](https://img.shields.io/badge/Download-Android%20APK-FF4F9A?style=for-the-badge&logo=android&logoColor=white)](https://github.com/SymbioteX01/jarvis/releases/latest/download/jarvis.apk)
+[![Tests](https://img.shields.io/badge/Tests-12%20Suites%20%C2%B7%2042%20Passed-1FA855?style=for-the-badge&logo=vitest&logoColor=white)](#testing-and-verification)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict%20Mode-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](#architecture)
-[![Commits](https://img.shields.io/badge/Commits-500%2B-E8A000?style=for-the-badge&logo=git&logoColor=white)](#github-contribution-graph)
 
 [![React Native](https://img.shields.io/badge/React%20Native-0.88-61DAFB?style=flat-square&logo=react&logoColor=0B1F3A)](https://reactnative.dev)
 [![Expo](https://img.shields.io/badge/Expo%20SDK-58-000020?style=flat-square&logo=expo&logoColor=white)](https://expo.dev)
@@ -37,7 +36,7 @@ Anyone can install JARVIS directly from this repository:
 | Platform | How to Install | Link |
 | :--- | :--- | :--- |
 | **Android / iOS / Desktop (PWA)** | Open in Chrome, Edge, or Safari and tap **Install App / Add to Home Screen** | [**Launch & Install JARVIS Web App**](https://jarvis-lilac-ten-58.vercel.app) |
-| **Android Native APK** | Download from GitHub Releases or trigger the **Android EAS Build** workflow (`preview` profile) | [**GitHub Releases & APK Workflow**](https://github.com/SymbioteX01/jarvis/actions/workflows/android-release.yml) |
+| **Android Native APK** | Tap to download `jarvis.apk` directly onto your Android phone and install | [**Download jarvis.apk**](https://github.com/SymbioteX01/jarvis/releases/latest/download/jarvis.apk) |
 
 ---
 
@@ -112,8 +111,3 @@ Anyone can install JARVIS directly from this repository:
 - **iOS Build:** `npx eas build --platform ios --profile production`
 - **Web / PWA:** `npm run export:web` (includes `public/manifest.json`, `public/sw.js`, and `vercel.json`)
 
----
-
-## GitHub Contribution Graph
-
-![SymbioteX01 GitHub Contribution Graph](https://ghchart.rshah.org/7B3FF2/SymbioteX01)

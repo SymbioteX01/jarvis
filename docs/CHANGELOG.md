@@ -457,3 +457,4 @@
 - [ironman-mascot] #v2-103: Verified Android notification channel initialization before scheduling
 - [apk-release] #v2-104: Verified 5-second test alert triggers offline local notification
 - [pwa-install] #v2-105: Verified Done/Undo toggle updates event completion and profile XP
+- [offline-alerts] #v2-106: Verified Iron Man JARVIS mascot renders across header and assistant

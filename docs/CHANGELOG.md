@@ -363,3 +363,4 @@
 - [pwa-install] #v2-009: Verified tactile notification banner renders on dashboard and chat
 - [offline-alerts] #v2-010: Verified keyword extraction strips filler phrases cleanly
 - [readme-gallery] #v2-011: Verified tomorrow date resolution and default scheduling slot
+- [nlu-keywords] #v2-012: Verified automatic reminder creation on scheduled tasks

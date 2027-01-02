@@ -370,3 +370,4 @@
 - [android-channel] #v2-016: Verified Iron Man JARVIS mascot renders across header and assistant
 - [web-dispatcher] #v2-017: Verified GitHub Actions APK release workflow produces jarvis.apk
 - [done-toggle] #v2-018: Verified Web Speech recognition and TTS Hi sir response
+- [ironman-mascot] #v2-019: Verified tactile notification banner renders on dashboard and chat

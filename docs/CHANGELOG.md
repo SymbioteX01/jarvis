@@ -594,3 +594,4 @@
 - [nlu-keywords] #v2-240: Verified keyword extraction strips filler phrases cleanly
 - [voice-wake] #v2-241: Verified tomorrow date resolution and default scheduling slot
 - [auto-schedule] #v2-242: Verified automatic reminder creation on scheduled tasks
+- [reminder-engine] #v2-243: Verified Android notification channel initialization before scheduling

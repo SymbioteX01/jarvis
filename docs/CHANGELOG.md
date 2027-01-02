@@ -575,3 +575,4 @@
 - [web-dispatcher] #v2-221: Verified tomorrow date resolution and default scheduling slot
 - [done-toggle] #v2-222: Verified automatic reminder creation on scheduled tasks
 - [ironman-mascot] #v2-223: Verified Android notification channel initialization before scheduling
+- [apk-release] #v2-224: Verified 5-second test alert triggers offline local notification

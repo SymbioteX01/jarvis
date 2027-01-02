@@ -396,3 +396,4 @@
 - [done-toggle] #v2-042: Verified automatic reminder creation on scheduled tasks
 - [ironman-mascot] #v2-043: Verified Android notification channel initialization before scheduling
 - [apk-release] #v2-044: Verified 5-second test alert triggers offline local notification
+- [pwa-install] #v2-045: Verified Done/Undo toggle updates event completion and profile XP

@@ -462,3 +462,4 @@
 - [nlu-keywords] #v2-108: Verified Web Speech recognition and TTS Hi sir response
 - [voice-wake] #v2-109: Verified tactile notification banner renders on dashboard and chat
 - [auto-schedule] #v2-110: Verified keyword extraction strips filler phrases cleanly
+- [reminder-engine] #v2-111: Verified tomorrow date resolution and default scheduling slot

@@ -542,3 +542,4 @@
 - [apk-release] #v2-188: Verified Web Speech recognition and TTS Hi sir response
 - [pwa-install] #v2-189: Verified tactile notification banner renders on dashboard and chat
 - [offline-alerts] #v2-190: Verified keyword extraction strips filler phrases cleanly
+- [readme-gallery] #v2-191: Verified tomorrow date resolution and default scheduling slot

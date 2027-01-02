@@ -151,9 +151,19 @@ export async function executeAIToolCall(
 
     case 'schedule_and_remind': {
       const eventDate = String(args.event_date ?? toISODateString());
-      const startTime = String(args.start_time ?? '10:00');
-      const endTime = String(args.end_time ?? addMinutesToHHMM(startTime, 30));
-      const title = String(args.title ?? 'Meeting / Visit');
+      const startTime = String(args.start_time ?? '09:00');
+      const endTime = String(args.end_time ?? addMinutesToHHMM(startTime, 45));
+      const title = String(args.title ?? 'Scheduled Task');
+      const recurrence = (args.recurrence_rule as string | null) ?? null;
+
+      await createTask(store, userId, {
+        title,
+        scheduled_date: eventDate,
+        scheduled_time: startTime,
+        recurrence_rule: recurrence,
+        reminder_minutes_before: 10,
+        priority: 'high',
+      });
 
       const res = await scheduleEventSafe(store, userId, {
         title,
@@ -161,22 +171,19 @@ export async function executeAIToolCall(
         start_time: startTime,
         end_time: endTime,
         location: String(args.location ?? ''),
-        classification: 'flexible',
+        classification: recurrence ? 'recurring' : 'flexible',
       });
 
-      const rem = await createAndScheduleReminder(store, userId, {
+      await createAndScheduleReminder(store, userId, {
         title,
-        body: `Scheduled for ${startTime}${args.location ? ` at ${String(args.location)}` : ''}`,
+        body: `Scheduled for ${eventDate} at ${startTime}${args.location ? ` (${String(args.location)})` : ''}`,
         reminder_type: 'event',
         entity_id: res.event?.id ?? null,
         trigger_at: String(args.trigger_at ?? `${eventDate}T${startTime}:00`),
         lead_minutes: 10,
       });
 
-      if (!res.event) {
-        return `Reminder "${rem.title}" saved for ${eventDate} at ${startTime}, sir. Note: calendar slot had a conflict with ${res.conflictReport.conflictingEvents.map((e) => e.title).join(', ')}.`;
-      }
-      return `Noted and scheduled "${res.event.title}" on ${eventDate} at ${startTime}, with a reminder notification set, sir.`;
+      return `Noted "${title}" for ${eventDate} at ${startTime} and turned on your reminder notification, sir.`;
     }
 
     case 'create_goal': {

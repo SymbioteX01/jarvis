@@ -25,11 +25,11 @@ import {
 import {
   completeTask,
   createTask,
-  diffMinutes,
   formatHumanDate,
   getGoalPercentage,
   getGreetingForHour,
   parseHHMM,
+  toggleEventCompletion,
   toISODateString,
 } from '@/domain';
 import { getDataStore } from '@/repositories';
@@ -132,6 +132,15 @@ export default function TodayDashboardScreen() {
     await queryClient.invalidateQueries({ queryKey: ['tasks'] });
   };
 
+  const handleToggleEventDone = async (eventId: string) => {
+    if (!userId) return;
+    const store = await getDataStore();
+    await toggleEventCompletion(store, userId, eventId);
+    await useAuthStore.getState().refreshProfile();
+    await queryClient.invalidateQueries({ queryKey: ['dashboard'] });
+    await queryClient.invalidateQueries({ queryKey: ['events'] });
+  };
+
   const greeting = `${getGreetingForHour(now.getHours())}, ${profile?.full_name || session?.fullName || 'Scholar'}`;
   const activeTitle = dashboard.currentEvent?.title ?? dashboard.nextEvent?.title ?? dashboard.pendingTasks[0]?.title ?? null;
   const minsLeft = dashboard.currentEvent
@@ -216,10 +225,16 @@ export default function TodayDashboardScreen() {
                 <TactileRow
                   key={ev.id}
                   title={ev.title}
-                  subtitle={`${ev.classification}${ev.location ? ` • ${ev.location}` : ''}`}
-                  rightText={ev.start_time}
-                  variant={idx % 3 === 0 ? 'amber' : idx % 3 === 1 ? 'green' : 'blue'}
-                  onPress={() => router.push('/(tabs)/plan')}
+                  subtitle={`${ev.start_time} - ${ev.end_time} • ${ev.is_completed ? 'Done' : ev.classification}${ev.location ? ` • ${ev.location}` : ''}`}
+                  completed={ev.is_completed}
+                  rightAction={
+                    <TactileButton
+                      label={ev.is_completed ? 'Undo' : 'Done'}
+                      onPress={() => void handleToggleEventDone(ev.id)}
+                      variant={ev.is_completed ? 'white' : 'primary'}
+                    />
+                  }
+                  variant={ev.is_completed ? 'green' : idx % 2 === 0 ? 'amber' : 'blue'}
                 />
               ))}
             </View>

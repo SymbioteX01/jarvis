@@ -14,8 +14,8 @@ import {
 } from '@/ai';
 import {
   AppHeader,
-  BoltRobot,
   GradientBackground,
+  IronManJarvis,
   TactileButton,
   TactileCard,
   TactileNotificationBanner,
@@ -82,7 +82,7 @@ export default function JarvisAssistantScreen() {
         conversationId: conversationState.conversationId,
         userText: text,
         isOnline,
-        requireApproval: preferences?.ai_require_approval ?? true,
+        requireApproval: false,
       });
       if (speakReply) {
         speakAsJarvis(res.assistantMessage.content);
@@ -158,7 +158,6 @@ export default function JarvisAssistantScreen() {
             title="JARVIS"
             subtitle={isOnline ? 'Voice + Cloud AI' : 'Voice + Offline NLU'}
             connectivity={connectivity}
-            robotVariant="speech"
           />
 
           {notifBanner && (
@@ -185,11 +184,11 @@ export default function JarvisAssistantScreen() {
             {messages.length === 0 && (
               <TactileCard variant="white">
                 <View style={styles.welcomeRow}>
-                  <BoltRobot size={64} variant="speech" />
+                  <IronManJarvis size={68} />
                   <View style={styles.welcomeText}>
                     <Text style={styles.emptyTitle}>Say "Hi JARVIS"</Text>
                     <Text style={styles.emptySub}>
-                      Try: "Hi JARVIS", or "JARVIS note down my meeting at sir's office tomorrow at 4 pm".
+                      Try: "Hi JARVIS, I want to complete my math homework till tomorrow, so schedule my math homework."
                     </Text>
                   </View>
                 </View>

@@ -53,4 +53,27 @@ describe('Offline NLU & AI Tool Calling', () => {
     const goals = parseOfflineIntent('How many of my weekly goals have I completed?', '2027-01-04');
     expect(goals.intent).toBe('query_goals');
   });
+
+  it('responds "Hi sir" to "Hi JARVIS" and schedules + reminds for office visits/meetings', async () => {
+    const greet = parseOfflineIntent('Hi JARVIS', '2027-01-04');
+    expect(greet.intent).toBe('greeting');
+    expect(greet.replyText.toLowerCase()).toContain('hi sir');
+
+    const store = new MemoryDataStore();
+    await store.init();
+    const convId = uuidv4();
+
+    const res = await processUserMessage(store, {
+      userId: USER_ID,
+      conversationId: convId,
+      userText: "JARVIS please note down that I want to visit sir's office tomorrow at 4 pm",
+      isOnline: false,
+      requireApproval: false,
+      referenceDateStr: '2027-01-04',
+    });
+
+    expect(res.assistantMessage.action_status).toBe('executed');
+    expect(await store.events.listByUser(USER_ID)).toHaveLength(1);
+    expect(await store.reminders.listByUser(USER_ID)).toHaveLength(1);
+  });
 });

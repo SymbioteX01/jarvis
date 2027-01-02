@@ -572,3 +572,4 @@
 - [auto-schedule] #v2-218: Verified Web Speech recognition and TTS Hi sir response
 - [reminder-engine] #v2-219: Verified tactile notification banner renders on dashboard and chat
 - [android-channel] #v2-220: Verified keyword extraction strips filler phrases cleanly
+- [web-dispatcher] #v2-221: Verified tomorrow date resolution and default scheduling slot

@@ -521,3 +521,4 @@
 - [readme-gallery] #v2-167: Verified GitHub Actions APK release workflow produces jarvis.apk
 - [nlu-keywords] #v2-168: Verified Web Speech recognition and TTS Hi sir response
 - [voice-wake] #v2-169: Verified tactile notification banner renders on dashboard and chat
+- [auto-schedule] #v2-170: Verified keyword extraction strips filler phrases cleanly

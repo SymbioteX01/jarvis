@@ -585,3 +585,4 @@
 - [reminder-engine] #v2-231: Verified tomorrow date resolution and default scheduling slot
 - [android-channel] #v2-232: Verified automatic reminder creation on scheduled tasks
 - [web-dispatcher] #v2-233: Verified Android notification channel initialization before scheduling
+- [done-toggle] #v2-234: Verified 5-second test alert triggers offline local notification

@@ -385,3 +385,4 @@
 - [ironman-mascot] #v2-031: Verified tomorrow date resolution and default scheduling slot
 - [apk-release] #v2-032: Verified automatic reminder creation on scheduled tasks
 - [pwa-install] #v2-033: Verified Android notification channel initialization before scheduling
+- [offline-alerts] #v2-034: Verified 5-second test alert triggers offline local notification

@@ -19,6 +19,7 @@ import {
   StatPill,
   TactileButton,
   TactileCard,
+  TactileNotificationBanner,
   TactileRow,
 } from '@/components';
 import {
@@ -56,12 +57,13 @@ export default function TodayDashboardScreen() {
     enabled: Boolean(userId),
     queryFn: async () => {
       const store = await getDataStore();
-      const [tasks, events, goals] = await Promise.all([
+      const [tasks, events, goals, reminders] = await Promise.all([
         store.tasks.listByUser(userId),
         store.events.listByUser(userId),
         store.goals.listByUser(userId),
+        store.reminders.listByUser(userId),
       ]);
-      return { tasks, events, goals };
+      return { tasks, events, goals, reminders };
     },
   });
 
@@ -100,6 +102,7 @@ export default function TodayDashboardScreen() {
       completedTasks,
       goals: goals.slice(0, 3),
       deadlines,
+      nextReminder: (data?.reminders ?? []).find((r) => r.status === 'scheduled' || r.status === 'snoozed') ?? null,
       dailyPct,
       donePlanItems,
       totalPlanItems,
@@ -152,6 +155,16 @@ export default function TodayDashboardScreen() {
             <StatPill value={`Lv ${profile?.level ?? 1}`} label="scholar" variant="green" />
             <StatPill value={profile?.coins ?? 0} label="coins" variant="blue" />
           </View>
+
+          {dashboard.nextReminder && (
+            <TactileNotificationBanner
+              title={dashboard.nextReminder.title}
+              detail={dashboard.nextReminder.body || `Reminder at ${dashboard.nextReminder.trigger_at.slice(11, 16)}`}
+              actionLabel="Open"
+              variant="amber"
+              onAction={() => router.push('/reminders')}
+            />
+          )}
 
           {activeTitle ? (
             <CurrentQuestCard

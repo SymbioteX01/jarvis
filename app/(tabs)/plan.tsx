@@ -16,6 +16,7 @@ import {
   getMonthDates,
   getWeekDates,
   scheduleEventSafe,
+  toggleEventCompletion,
   toISODateString,
 } from '@/domain';
 import { getDataStore } from '@/repositories';
@@ -98,6 +99,15 @@ export default function PlanCalendarScreen() {
     if (!userId) return;
     const store = await getDataStore();
     await generateDailySchedule(store, userId, selectedDate, preferences ?? undefined);
+    await queryClient.invalidateQueries({ queryKey: ['events'] });
+    await queryClient.invalidateQueries({ queryKey: ['dashboard'] });
+  };
+
+  const handleToggleEventDone = async (eventId: string) => {
+    if (!userId) return;
+    const store = await getDataStore();
+    await toggleEventCompletion(store, userId, eventId);
+    await useAuthStore.getState().refreshProfile();
     await queryClient.invalidateQueries({ queryKey: ['events'] });
     await queryClient.invalidateQueries({ queryKey: ['dashboard'] });
   };
@@ -214,14 +224,23 @@ export default function PlanCalendarScreen() {
                   <TactileRow
                     key={ev.id}
                     title={ev.title}
-                    subtitle={`${ev.classification}${ev.location ? ` • ${ev.location}` : ''}`}
-                    rightText={`${ev.start_time} - ${ev.end_time}`}
+                    subtitle={`${ev.start_time} - ${ev.end_time} • ${ev.is_completed ? 'Done' : ev.classification}${ev.location ? ` • ${ev.location}` : ''}`}
+                    completed={ev.is_completed}
+                    rightAction={
+                      <TactileButton
+                        label={ev.is_completed ? 'Undo' : 'Done'}
+                        onPress={() => void handleToggleEventDone(ev.id)}
+                        variant={ev.is_completed ? 'white' : 'primary'}
+                      />
+                    }
                     variant={
-                      ev.is_protected
+                      ev.is_completed
+                        ? 'green'
+                        : ev.is_protected
                         ? 'amber'
                         : idx % 2 === 0
-                        ? 'green'
-                        : 'blue'
+                        ? 'blue'
+                        : 'lavender'
                     }
                   />
                 ))

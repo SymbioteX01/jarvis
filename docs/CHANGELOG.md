@@ -583,3 +583,4 @@
 - [voice-wake] #v2-229: Verified tactile notification banner renders on dashboard and chat
 - [auto-schedule] #v2-230: Verified keyword extraction strips filler phrases cleanly
 - [reminder-engine] #v2-231: Verified tomorrow date resolution and default scheduling slot
+- [android-channel] #v2-232: Verified automatic reminder creation on scheduled tasks

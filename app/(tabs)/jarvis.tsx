@@ -1,5 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import React, { useState } from 'react';
+import { useRouter } from 'expo-router';
+import React, { useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { v4 as uuidv4 } from 'uuid';
@@ -7,12 +8,17 @@ import {
   approvePendingAction,
   processUserMessage,
   rejectPendingAction,
+  speakAsJarvis,
+  startVoiceRecognition,
+  WebVoiceSession,
 } from '@/ai';
 import {
   AppHeader,
+  BoltRobot,
   GradientBackground,
   TactileButton,
   TactileCard,
+  TactileNotificationBanner,
   TactileRow,
 } from '@/components';
 import { getDataStore } from '@/repositories';
@@ -20,6 +26,7 @@ import { useAuthStore, useConnectivityStore } from '@/state';
 import { Colors, FontFamilies, Radii, tactileSurface } from '@/theme';
 
 export default function JarvisAssistantScreen() {
+  const router = useRouter();
   const queryClient = useQueryClient();
   const { session, preferences } = useAuthStore();
   const { status: connectivity } = useConnectivityStore();
@@ -28,6 +35,11 @@ export default function JarvisAssistantScreen() {
 
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
+  const [listening, setListening] = useState(false);
+  const [voiceEnabled, setVoiceEnabled] = useState(true);
+  const [voiceNotice, setVoiceNotice] = useState<string | null>(null);
+  const [notifBanner, setNotifBanner] = useState<{ title: string; detail: string } | null>(null);
+  const voiceSessionRef = useRef<WebVoiceSession | null>(null);
 
   const { data: conversationState } = useQuery({
     queryKey: ['jarvis-chat', userId],
@@ -57,39 +69,76 @@ export default function JarvisAssistantScreen() {
     },
   });
 
-  const sendMessage = async (textOverride?: string) => {
+  const sendMessage = async (textOverride?: string, speakReply = voiceEnabled) => {
     const text = (textOverride ?? input).trim();
     if (!text || !userId || !conversationState?.conversationId || sending) return;
     setSending(true);
+    setVoiceNotice(null);
     if (!textOverride) setInput('');
     try {
       const store = await getDataStore();
-      await processUserMessage(store, {
+      const res = await processUserMessage(store, {
         userId,
         conversationId: conversationState.conversationId,
         userText: text,
         isOnline,
         requireApproval: preferences?.ai_require_approval ?? true,
       });
+      if (speakReply) {
+        speakAsJarvis(res.assistantMessage.content);
+      }
+      if (res.executedSummary && /reminder/i.test(res.executedSummary)) {
+        setNotifBanner({ title: 'Reminder Scheduled', detail: res.executedSummary });
+      }
       await queryClient.invalidateQueries({ queryKey: ['jarvis-chat'] });
       await queryClient.invalidateQueries({ queryKey: ['dashboard'] });
       await queryClient.invalidateQueries({ queryKey: ['tasks'] });
       await queryClient.invalidateQueries({ queryKey: ['events'] });
       await queryClient.invalidateQueries({ queryKey: ['goals'] });
+      await queryClient.invalidateQueries({ queryKey: ['reminders'] });
     } finally {
       setSending(false);
     }
   };
 
+  const handleVoiceToggle = () => {
+    if (listening) {
+      voiceSessionRef.current?.stop();
+      setListening(false);
+      return;
+    }
+    setVoiceNotice(null);
+    setListening(true);
+    voiceSessionRef.current = startVoiceRecognition({
+      onResult: (transcript) => {
+        setInput(transcript);
+        void sendMessage(transcript, true);
+      },
+      onError: (msg) => {
+        setVoiceNotice(msg);
+      },
+      onEnd: () => {
+        setListening(false);
+      },
+    });
+  };
+
   const handleApprove = async (messageId: string) => {
     if (!userId) return;
     const store = await getDataStore();
-    await approvePendingAction(store, userId, messageId);
+    const updated = await approvePendingAction(store, userId, messageId);
+    if (voiceEnabled) {
+      speakAsJarvis(updated.content);
+    }
+    if (/reminder/i.test(updated.content)) {
+      setNotifBanner({ title: 'JARVIS Reminder Active', detail: updated.content });
+    }
     await queryClient.invalidateQueries({ queryKey: ['jarvis-chat'] });
     await queryClient.invalidateQueries({ queryKey: ['dashboard'] });
     await queryClient.invalidateQueries({ queryKey: ['tasks'] });
     await queryClient.invalidateQueries({ queryKey: ['events'] });
     await queryClient.invalidateQueries({ queryKey: ['goals'] });
+    await queryClient.invalidateQueries({ queryKey: ['reminders'] });
   };
 
   const handleReject = async (messageId: string) => {
@@ -107,17 +156,43 @@ export default function JarvisAssistantScreen() {
         <View style={styles.container}>
           <AppHeader
             title="JARVIS"
-            subtitle={isOnline ? 'Cloud AI + Tool Calling' : 'Offline NLU Mode'}
+            subtitle={isOnline ? 'Voice + Cloud AI' : 'Voice + Offline NLU'}
             connectivity={connectivity}
+            robotVariant="speech"
           />
+
+          {notifBanner && (
+            <TactileNotificationBanner
+              title={notifBanner.title}
+              detail={notifBanner.detail}
+              actionLabel="Reminders"
+              variant="amber"
+              onAction={() => router.push('/reminders')}
+              onDismiss={() => setNotifBanner(null)}
+            />
+          )}
+
+          {voiceNotice && (
+            <TactileNotificationBanner
+              title="Voice Input"
+              detail={voiceNotice}
+              variant="blue"
+              onDismiss={() => setVoiceNotice(null)}
+            />
+          )}
 
           <ScrollView style={styles.chatScroll} contentContainerStyle={styles.chatContent}>
             {messages.length === 0 && (
               <TactileCard variant="white">
-                <Text style={styles.emptyTitle}>Ask JARVIS anything about your day</Text>
-                <Text style={styles.emptySub}>
-                  Try: "Create a daily DSA practice session", "Tomorrow I have an assignment submission", or "Show me everything I have to complete today".
-                </Text>
+                <View style={styles.welcomeRow}>
+                  <BoltRobot size={64} variant="speech" />
+                  <View style={styles.welcomeText}>
+                    <Text style={styles.emptyTitle}>Say "Hi JARVIS"</Text>
+                    <Text style={styles.emptySub}>
+                      Try: "Hi JARVIS", or "JARVIS note down my meeting at sir's office tomorrow at 4 pm".
+                    </Text>
+                  </View>
+                </View>
               </TactileCard>
             )}
 
@@ -176,15 +251,15 @@ export default function JarvisAssistantScreen() {
 
           <View style={styles.rowBtns}>
             <TactileButton
-              label="Plan my day"
-              onPress={() => void sendMessage('Show me everything I have to complete today')}
+              label="Hi JARVIS"
+              onPress={() => void sendMessage('Hi JARVIS')}
               variant="secondary"
               style={styles.halfBtn}
             />
             <TactileButton
-              label="Weekly goals"
-              onPress={() => void sendMessage('How many of my weekly goals have I completed?')}
-              variant="secondary"
+              label={voiceEnabled ? 'Voice: ON' : 'Voice: OFF'}
+              onPress={() => setVoiceEnabled((v) => !v)}
+              variant={voiceEnabled ? 'purple' : 'white'}
               style={styles.halfBtn}
             />
           </View>
@@ -199,10 +274,15 @@ export default function JarvisAssistantScreen() {
               style={[styles.input, tactileSurface(Colors.white, Colors.purple, Radii.button)]}
             />
             <TactileButton
+              label={listening ? 'Listening...' : 'Voice'}
+              onPress={handleVoiceToggle}
+              variant={listening ? 'danger' : 'primary'}
+            />
+            <TactileButton
               label={sending ? '...' : 'Send'}
               onPress={() => void sendMessage()}
               disabled={sending}
-              variant="primary"
+              variant="secondary"
             />
           </View>
         </View>
@@ -216,6 +296,8 @@ const styles = StyleSheet.create({
   container: { flex: 1, padding: 14, gap: 10 },
   chatScroll: { flex: 1 },
   chatContent: { gap: 10, paddingBottom: 12 },
+  welcomeRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  welcomeText: { flex: 1, gap: 4 },
   emptyTitle: { fontFamily: FontFamilies.black, fontWeight: '900', fontSize: 16, color: Colors.ink },
   emptySub: { fontFamily: FontFamilies.bold, fontWeight: '700', fontSize: 13, color: Colors.inkMuted },
   msgGroup: { gap: 8 },

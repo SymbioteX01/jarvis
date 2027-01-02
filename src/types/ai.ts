@@ -9,6 +9,7 @@ export type AIToolName =
   | 'complete_task'
   | 'list_tasks'
   | 'create_reminder'
+  | 'schedule_and_remind'
   | 'create_goal'
   | 'query_goals'
   | 'schedule_event'

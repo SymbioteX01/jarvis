@@ -531,3 +531,4 @@
 - [pwa-install] #v2-177: Verified GitHub Actions APK release workflow produces jarvis.apk
 - [offline-alerts] #v2-178: Verified Web Speech recognition and TTS Hi sir response
 - [readme-gallery] #v2-179: Verified tactile notification banner renders on dashboard and chat
+- [nlu-keywords] #v2-180: Verified keyword extraction strips filler phrases cleanly

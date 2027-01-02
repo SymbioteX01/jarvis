@@ -428,3 +428,4 @@
 - [auto-schedule] #v2-074: Verified 5-second test alert triggers offline local notification
 - [reminder-engine] #v2-075: Verified Done/Undo toggle updates event completion and profile XP
 - [android-channel] #v2-076: Verified Iron Man JARVIS mascot renders across header and assistant
+- [web-dispatcher] #v2-077: Verified GitHub Actions APK release workflow produces jarvis.apk

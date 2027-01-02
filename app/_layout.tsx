@@ -11,7 +11,11 @@ import React, { useEffect } from 'react';
 import { ActivityIndicator, Platform, StyleSheet, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { GradientBackground } from '@/components';
-import { reconcileReminders } from '@/notifications/notificationEngine';
+import {
+  reconcileReminders,
+  requestNotificationPermissions,
+} from '@/notifications/notificationEngine';
+import { speakAsJarvis } from '@/ai';
 import { getDataStore } from '@/repositories';
 import { useAuthStore, useConnectivityStore } from '@/state';
 import { runSyncCycle } from '@/sync/syncEngine';
@@ -55,9 +59,10 @@ function AuthAndSyncGate() {
     };
   }, [session, setStatus]);
 
-  // Reconcile offline reminders & sync stats on session restore
+  // Request notification permissions, reconcile offline reminders, & sync stats on session restore
   useEffect(() => {
     if (!session) return;
+    void requestNotificationPermissions();
     void reconcileReminders(session.userId);
     void getDataStore().then(async (store) => {
       const meta = await store.getSyncMetadata(session.userId);
@@ -68,6 +73,35 @@ function AuthAndSyncGate() {
       });
     });
   }, [session, setSyncStats]);
+
+  // Web/PWA due-reminder dispatcher (checks every 15s while app is open)
+  useEffect(() => {
+    if (Platform.OS !== 'web' || !session) return;
+    const timer = setInterval(() => {
+      void getDataStore().then(async (store) => {
+        const reminders = await store.reminders.listByUser(session.userId);
+        const nowMs = Date.now();
+        for (const r of reminders) {
+          if (r.status === 'scheduled' || r.status === 'snoozed') {
+            const dueMs = new Date(r.trigger_at).getTime() - r.lead_minutes * 60_000;
+            if (dueMs <= nowMs && nowMs - dueMs < 120_000) {
+              if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+                new Notification(`JARVIS: ${r.title}`, { body: r.body || 'Reminder due now' });
+              }
+              speakAsJarvis(`Reminder, sir: ${r.title}`);
+              await store.reminders.upsert({
+                ...r,
+                status: 'delivered',
+                updated_at: new Date().toISOString(),
+                version: r.version + 1,
+              });
+            }
+          }
+        }
+      });
+    }, 15_000);
+    return () => clearInterval(timer);
+  }, [session]);
 
   // Auth route guard
   useEffect(() => {

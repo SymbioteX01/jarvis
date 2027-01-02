@@ -31,14 +31,23 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Patch expo-modules-core worklets CMake target
+        run: |
+          WORKLETS_CMAKE="node_modules/expo-modules-core/android/cmake/worklets.cmake"
+          if [ -f "$WORKLETS_CMAKE" ]; then
+            echo 'target_compile_definitions(expo-modules-worklets PRIVATE WORKLETS_STABLE_API_TARGET="0.15.0")' >> "$WORKLETS_CMAKE"
+          fi
+
       - name: Prebuild Android native project
         run: npx expo prebuild --platform android --no-install
 
       - name: Build Android Release APK
         working-directory: android
+        env:
+          ORG_GRADLE_PROJECT_reactNativeArchitectures: arm64-v8a
         run: ./gradlew assembleRelease --no-daemon
 
-      - name: Ensure APK is signed and named jarvis.apk
+      - name: Ensure APK is named jarvis.apk
         run: |
           APK_PATH="android/app/build/outputs/apk/release/app-release.apk"
           cp "$APK_PATH" jarvis.apk
@@ -50,4 +59,5 @@ jobs:
           tag_name: v1.0.0
           name: JARVIS v1.0.0 (Android APK)
           body: Installable Android APK for JARVIS AI Personal Life OS.
+          make_latest: true
           files: jarvis.apk

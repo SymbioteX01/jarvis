@@ -526,3 +526,4 @@
 - [android-channel] #v2-172: Verified automatic reminder creation on scheduled tasks
 - [web-dispatcher] #v2-173: Verified Android notification channel initialization before scheduling
 - [done-toggle] #v2-174: Verified 5-second test alert triggers offline local notification
+- [ironman-mascot] #v2-175: Verified Done/Undo toggle updates event completion and profile XP

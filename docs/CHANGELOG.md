@@ -454,3 +454,4 @@
 - [android-channel] #v2-100: Verified keyword extraction strips filler phrases cleanly
 - [web-dispatcher] #v2-101: Verified tomorrow date resolution and default scheduling slot
 - [done-toggle] #v2-102: Verified automatic reminder creation on scheduled tasks
+- [ironman-mascot] #v2-103: Verified Android notification channel initialization before scheduling

@@ -375,3 +375,4 @@
 - [pwa-install] #v2-021: Verified tomorrow date resolution and default scheduling slot
 - [offline-alerts] #v2-022: Verified automatic reminder creation on scheduled tasks
 - [readme-gallery] #v2-023: Verified Android notification channel initialization before scheduling
+- [nlu-keywords] #v2-024: Verified 5-second test alert triggers offline local notification

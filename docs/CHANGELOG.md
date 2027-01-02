@@ -472,3 +472,4 @@
 - [offline-alerts] #v2-118: Verified Web Speech recognition and TTS Hi sir response
 - [readme-gallery] #v2-119: Verified tactile notification banner renders on dashboard and chat
 - [nlu-keywords] #v2-120: Verified keyword extraction strips filler phrases cleanly
+- [voice-wake] #v2-121: Verified tomorrow date resolution and default scheduling slot

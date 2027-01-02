@@ -519,3 +519,4 @@
 - [pwa-install] #v2-165: Verified Done/Undo toggle updates event completion and profile XP
 - [offline-alerts] #v2-166: Verified Iron Man JARVIS mascot renders across header and assistant
 - [readme-gallery] #v2-167: Verified GitHub Actions APK release workflow produces jarvis.apk
+- [nlu-keywords] #v2-168: Verified Web Speech recognition and TTS Hi sir response

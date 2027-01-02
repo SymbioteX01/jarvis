@@ -485,3 +485,4 @@
 - [readme-gallery] #v2-131: Verified tomorrow date resolution and default scheduling slot
 - [nlu-keywords] #v2-132: Verified automatic reminder creation on scheduled tasks
 - [voice-wake] #v2-133: Verified Android notification channel initialization before scheduling
+- [auto-schedule] #v2-134: Verified 5-second test alert triggers offline local notification

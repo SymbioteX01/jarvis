@@ -436,3 +436,4 @@
 - [offline-alerts] #v2-082: Verified automatic reminder creation on scheduled tasks
 - [readme-gallery] #v2-083: Verified Android notification channel initialization before scheduling
 - [nlu-keywords] #v2-084: Verified 5-second test alert triggers offline local notification
+- [voice-wake] #v2-085: Verified Done/Undo toggle updates event completion and profile XP

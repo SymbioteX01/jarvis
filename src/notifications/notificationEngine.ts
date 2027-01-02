@@ -16,6 +16,21 @@ if (Platform.OS !== 'web') {
   });
 }
 
+export async function ensureAndroidChannel(): Promise<void> {
+  if (Platform.OS !== 'android') return;
+  try {
+    await Notifications.setNotificationChannelAsync('jarvis-reminders', {
+      name: 'JARVIS Reminders',
+      importance: Notifications.AndroidImportance.HIGH,
+      vibrationPattern: [0, 250, 250, 250],
+      lightColor: '#7B3FF2',
+      sound: 'default',
+    });
+  } catch {
+    // Ignore on unsupported environments
+  }
+}
+
 export async function requestNotificationPermissions(): Promise<{
   granted: boolean;
   platformNote: string;
@@ -27,15 +42,20 @@ export async function requestNotificationPermissions(): Promise<{
         platformNote: 'This browser does not support Web Notifications. In-app reminders remain active.',
       };
     }
-    const perm = await Notification.requestPermission();
+    const perm =
+      Notification.permission === 'granted'
+        ? 'granted'
+        : await Notification.requestPermission();
     return {
       granted: perm === 'granted',
       platformNote:
         perm === 'granted'
-          ? 'Web notifications enabled while browser is active. For guaranteed offline background delivery, use the Android/iOS app.'
+          ? 'Web notifications enabled while browser is active. For guaranteed offline background delivery, install the Android APK.'
           : 'Web notification permission denied. In-app reminders remain active.',
     };
   }
+
+  await ensureAndroidChannel();
 
   const existing = await Notifications.getPermissionsAsync();
   let status = existing.status;
@@ -44,21 +64,12 @@ export async function requestNotificationPermissions(): Promise<{
     status = req.status;
   }
 
-  if (Platform.OS === 'android') {
-    await Notifications.setNotificationChannelAsync('jarvis-reminders', {
-      name: 'JARVIS Reminders',
-      importance: Notifications.AndroidImportance.HIGH,
-      vibrationPattern: [0, 250, 250, 250],
-      lightColor: '#7B3FF2',
-    });
-  }
-
   return {
     granted: status === 'granted',
     platformNote:
       status === 'granted'
-        ? 'Native offline reminders enabled.'
-        : 'Notification permission not granted.',
+        ? 'Offline native reminders enabled.'
+        : 'Notification permission not granted. Enable in Android Settings.',
   };
 }
 
@@ -80,7 +91,10 @@ export async function createAndScheduleReminder(
   const parsed = CreateReminderSchema.parse(input);
   const now = new Date().toISOString();
   const triggerDate = new Date(parsed.trigger_at);
-  const effectiveTrigger = new Date(triggerDate.getTime() - parsed.lead_minutes * 60 * 1000);
+  let effectiveTrigger = new Date(triggerDate.getTime() - parsed.lead_minutes * 60 * 1000);
+  if (effectiveTrigger.getTime() <= Date.now() && triggerDate.getTime() > Date.now()) {
+    effectiveTrigger = triggerDate;
+  }
 
   let localNotificationId: string | null = null;
   const platform: 'android' | 'ios' | 'web' =
@@ -88,10 +102,12 @@ export async function createAndScheduleReminder(
 
   if (Platform.OS !== 'web' && effectiveTrigger.getTime() > Date.now()) {
     try {
+      await ensureAndroidChannel();
       localNotificationId = await Notifications.scheduleNotificationAsync({
         content: {
-          title: parsed.title,
-          body: parsed.body || 'JARVIS Reminder',
+          title: `JARVIS: ${parsed.title}`,
+          body: parsed.body || 'Scheduled reminder',
+          sound: true,
           data: { reminderType: parsed.reminder_type },
         },
         trigger: {
@@ -288,4 +304,21 @@ export async function reconcileReminders(userId: string, storeArg?: IDataStore):
   }
 
   return { markedMissed, scheduledNative };
+}
+
+/**
+ * Schedules a 5-second test reminder to verify offline local notifications on-device.
+ */
+export async function scheduleTestNotification(
+  store: IDataStore,
+  userId: string
+): Promise<Reminder> {
+  const triggerAt = new Date(Date.now() + 5000).toISOString();
+  return createAndScheduleReminder(store, userId, {
+    title: 'JARVIS Test Reminder',
+    body: 'Offline notifications are working on your device!',
+    reminder_type: 'custom',
+    trigger_at: triggerAt,
+    lead_minutes: 0,
+  });
 }

@@ -547,3 +547,4 @@
 - [voice-wake] #v2-193: Verified Android notification channel initialization before scheduling
 - [auto-schedule] #v2-194: Verified 5-second test alert triggers offline local notification
 - [reminder-engine] #v2-195: Verified Done/Undo toggle updates event completion and profile XP
+- [android-channel] #v2-196: Verified Iron Man JARVIS mascot renders across header and assistant

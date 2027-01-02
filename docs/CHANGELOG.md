@@ -563,3 +563,4 @@
 - [web-dispatcher] #v2-209: Verified tactile notification banner renders on dashboard and chat
 - [done-toggle] #v2-210: Verified keyword extraction strips filler phrases cleanly
 - [ironman-mascot] #v2-211: Verified tomorrow date resolution and default scheduling slot
+- [apk-release] #v2-212: Verified automatic reminder creation on scheduled tasks

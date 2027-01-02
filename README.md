@@ -13,7 +13,8 @@ An offline-first, cross-platform **AI Personal Life Operating System** built for
 <br />
 
 [![Live Site](https://img.shields.io/badge/Live%20Site-jarvis--lilac--ten--58.vercel.app-7B3FF2?style=for-the-badge&logo=vercel&logoColor=white)](https://jarvis-lilac-ten-58.vercel.app)
-[![Tests](https://img.shields.io/badge/Tests-12%20Suites%20%C2%B7%2040%20Passed-1FA855?style=for-the-badge&logo=vitest&logoColor=white)](#testing-and-verification)
+[![Install App](https://img.shields.io/badge/Install%20App-PWA%20%26%20Android%20APK-FF4F9A?style=for-the-badge&logo=android&logoColor=white)](#install-jarvis-app)
+[![Tests](https://img.shields.io/badge/Tests-12%20Suites%20%C2%B7%2041%20Passed-1FA855?style=for-the-badge&logo=vitest&logoColor=white)](#testing-and-verification)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict%20Mode-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](#architecture)
 [![Commits](https://img.shields.io/badge/Commits-500%2B-E8A000?style=for-the-badge&logo=git&logoColor=white)](#github-contribution-graph)
 
@@ -26,6 +27,17 @@ An offline-first, cross-platform **AI Personal Life Operating System** built for
 [![PWA](https://img.shields.io/badge/PWA-Installable-5A0FC8?style=flat-square&logo=pwa&logoColor=white)](public/manifest.json)
 
 </div>
+
+---
+
+## Install JARVIS App
+
+Anyone can install JARVIS directly from this repository:
+
+| Platform | How to Install | Link |
+| :--- | :--- | :--- |
+| **Android / iOS / Desktop (PWA)** | Open in Chrome, Edge, or Safari and tap **Install App / Add to Home Screen** | [**Launch & Install JARVIS Web App**](https://jarvis-lilac-ten-58.vercel.app) |
+| **Android Native APK** | Download from GitHub Releases or trigger the **Android EAS Build** workflow (`preview` profile) | [**GitHub Releases & APK Workflow**](https://github.com/SymbioteX01/jarvis/actions/workflows/android-release.yml) |
 
 ---
 

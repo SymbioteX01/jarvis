@@ -352,3 +352,4 @@
 - [sqlite] #350: Verified error handling and empty-state rendering
 - [indexeddb] #351: Verified responsive mobile and desktop layout rules
 - [rls] #352: Verified idempotent sync operation outbox behavior
+- [voice-wake] #v2-001: Verified tomorrow date resolution and default scheduling slot

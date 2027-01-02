@@ -3,6 +3,7 @@ import { addMinutesToHHMM, toISODateString } from '@/domain/dateUtils';
 import { createGoal, getGoalPercentage } from '@/domain/goals/goalEngine';
 import { checkEventConflicts, scheduleEventSafe } from '@/domain/scheduling/schedulingEngine';
 import { completeTask, createTask } from '@/domain/tasks/taskEngine';
+import { createAndScheduleReminder } from '@/notifications/notificationEngine';
 import { IDataStore } from '@/repositories';
 import { getSupabaseClient } from '@/services/supabaseClient';
 import { AIMessage, AIToolCall, PendingAIAction } from '@/types';
@@ -69,6 +70,9 @@ export async function buildPendingAction(
   } else if (toolCall.name === 'create_reminder') {
     previewLabel = String(args.title ?? 'Reminder');
     previewDetail = `Trigger: ${String(args.trigger_at ?? '')}`;
+  } else if (toolCall.name === 'schedule_and_remind') {
+    previewLabel = String(args.title ?? 'Meeting / Visit');
+    previewDetail = `${String(args.event_date ?? '')} at ${String(args.start_time ?? '')} + Reminder`;
   } else if (toolCall.name === 'reschedule_event') {
     previewLabel = `Move "${String(args.titleQuery ?? 'activity')}"`;
     previewDetail = `${String(args.newDate ?? '')}${args.newTime ? ` at ${String(args.newTime)}` : ''}`;
@@ -85,9 +89,14 @@ export async function buildPendingAction(
     conflicts,
     requiresApproval:
       requireApproval &&
-      ['create_task', 'create_reminder', 'reschedule_event', 'schedule_event', 'create_goal'].includes(
-        toolCall.name
-      ),
+      [
+        'create_task',
+        'create_reminder',
+        'schedule_and_remind',
+        'reschedule_event',
+        'schedule_event',
+        'create_goal',
+      ].includes(toolCall.name),
   };
 }
 
@@ -128,27 +137,46 @@ export async function executeAIToolCall(
     }
 
     case 'create_reminder': {
-      const rem = await store.reminders.upsert({
-        id: uuidv4(),
-        user_id: userId,
+      const rem = await createAndScheduleReminder(store, userId, {
         title: String(args.title ?? 'Reminder'),
-        body: '',
+        body: 'JARVIS scheduled reminder',
         reminder_type: 'custom',
-        entity_id: null,
         trigger_at: String(args.trigger_at ?? now),
         lead_minutes: 0,
-        recurrence_rule: null,
-        status: 'scheduled',
-        snoozed_until: null,
-        local_notification_id: null,
-        version: 1,
-        deleted_at: null,
-        created_at: now,
-        updated_at: now,
       });
       const verified = await store.reminders.getById(userId, rem.id);
       if (!verified) throw new Error('Reminder verification failed.');
-      return `Saved reminder "${verified.title}" for ${verified.trigger_at}.`;
+      return `Saved reminder "${verified.title}" for ${verified.trigger_at}, sir.`;
+    }
+
+    case 'schedule_and_remind': {
+      const eventDate = String(args.event_date ?? toISODateString());
+      const startTime = String(args.start_time ?? '10:00');
+      const endTime = String(args.end_time ?? addMinutesToHHMM(startTime, 30));
+      const title = String(args.title ?? 'Meeting / Visit');
+
+      const res = await scheduleEventSafe(store, userId, {
+        title,
+        event_date: eventDate,
+        start_time: startTime,
+        end_time: endTime,
+        location: String(args.location ?? ''),
+        classification: 'flexible',
+      });
+
+      const rem = await createAndScheduleReminder(store, userId, {
+        title,
+        body: `Scheduled for ${startTime}${args.location ? ` at ${String(args.location)}` : ''}`,
+        reminder_type: 'event',
+        entity_id: res.event?.id ?? null,
+        trigger_at: String(args.trigger_at ?? `${eventDate}T${startTime}:00`),
+        lead_minutes: 10,
+      });
+
+      if (!res.event) {
+        return `Reminder "${rem.title}" saved for ${eventDate} at ${startTime}, sir. Note: calendar slot had a conflict with ${res.conflictReport.conflictingEvents.map((e) => e.title).join(', ')}.`;
+      }
+      return `Noted and scheduled "${res.event.title}" on ${eventDate} at ${startTime}, with a reminder notification set, sir.`;
     }
 
     case 'create_goal': {

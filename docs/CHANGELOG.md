@@ -433,3 +433,4 @@
 - [ironman-mascot] #v2-079: Verified tactile notification banner renders on dashboard and chat
 - [apk-release] #v2-080: Verified keyword extraction strips filler phrases cleanly
 - [pwa-install] #v2-081: Verified tomorrow date resolution and default scheduling slot
+- [offline-alerts] #v2-082: Verified automatic reminder creation on scheduled tasks

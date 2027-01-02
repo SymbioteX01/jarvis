@@ -356,3 +356,4 @@
 - [auto-schedule] #v2-002: Verified automatic reminder creation on scheduled tasks
 - [reminder-engine] #v2-003: Verified Android notification channel initialization before scheduling
 - [android-channel] #v2-004: Verified 5-second test alert triggers offline local notification
+- [web-dispatcher] #v2-005: Verified Done/Undo toggle updates event completion and profile XP

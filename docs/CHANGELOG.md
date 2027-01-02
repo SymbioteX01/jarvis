@@ -390,3 +390,4 @@
 - [nlu-keywords] #v2-036: Verified Iron Man JARVIS mascot renders across header and assistant
 - [voice-wake] #v2-037: Verified GitHub Actions APK release workflow produces jarvis.apk
 - [auto-schedule] #v2-038: Verified Web Speech recognition and TTS Hi sir response
+- [reminder-engine] #v2-039: Verified tactile notification banner renders on dashboard and chat

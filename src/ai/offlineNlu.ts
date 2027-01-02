@@ -71,15 +71,42 @@ export function extractTimeFromText(text: string): string | null {
   return null;
 }
 
-function cleanCommandText(text: string): string {
-  return text
-    .replace(/^(hey|hi|hello)?\s*jarvis[,.\s]*/i, '')
-    .replace(/\b(please|kindly)\b/gi, '')
-    .replace(/\b(note down|write down|remember|schedule|add|create)\s+(this thing|that|a|my|for)?\s*/gi, '')
-    .replace(/\b(i wanted to have a schedule for|i want to|i need to)\s+/gi, '')
-    .replace(/\b(today|tomorrow|yesterday|at\s+\d+(:\d+)?\s*(am|pm)?)\b/gi, '')
+/**
+ * Extracts clean, concise, Title-Cased keywords from natural spoken/typed requests.
+ * Example:
+ * "Hi JARVIS, I want to complete my math homework till tomorrow, so schedule my math homework"
+ * -> "Math Homework"
+ */
+export function extractKeywordsTitle(raw: string): string {
+  // Prefer the clause after "schedule/note down/remind me" if present, otherwise full text
+  const cleaned = raw
+    .replace(/^(hi|hey|hello|yo)?\s*jarvis[,.\s]*/gi, '')
+    .replace(/\b(please|kindly|so|and|then|also)\b/gi, ' ')
+    .replace(/\b(i want to|i need to|i have to|i wanted to have a schedule for|i have)\b/gi, ' ')
+    .replace(/\b(complete|finish|do|submit|prepare|schedule|note down|write down|create|add|set|remind me about|remind me to|remind me)\b/gi, ' ')
+    .replace(/\b(this thing|that|a|an|the|my|for|till|until|by|on|at)\b/gi, ' ')
+    .replace(/\b(today|tomorrow|yesterday|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/gi, ' ')
+    .replace(/\b\d{1,2}(:\d{2})?\s*(am|pm)\b/gi, ' ')
+    .replace(/\b([01]?\d|2[0-3]):[0-5]\d\b/g, ' ')
+    .replace(/[,.;!?]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+
+  if (!cleaned) return 'Scheduled Task';
+
+  // Deduplicate repeated words/phrases while preserving order (e.g. "math homework math homework" -> "Math Homework")
+  const words = cleaned.split(' ');
+  const seen = new Set<string>();
+  const unique: string[] = [];
+  for (const w of words) {
+    const key = w.toLowerCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      unique.push(w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
+    }
+  }
+
+  return unique.slice(0, 6).join(' ') || 'Scheduled Task';
 }
 
 /**
@@ -94,14 +121,14 @@ export function parseOfflineIntent(
   const extractedDate = extractDateFromText(trimmed, referenceDateStr);
   const extractedTime = extractTimeFromText(trimmed);
 
-  // 0. Wake word / greeting ("Hi JARVIS", "Hey JARVIS", "Hello JARVIS")
+  // 0. Pure wake word / greeting ("Hi JARVIS", "Hey JARVIS", "Hello JARVIS")
   if (/^(hi|hey|hello|yo|good morning|good afternoon|good evening)?\s*jarvis[!?.]*$/i.test(lower)) {
     return {
       intent: 'greeting',
       toolCall: null,
       missingFields: [],
       clarificationPrompt: null,
-      replyText: 'Hi sir. I am listening—what would you like me to note down or schedule?',
+      replyText: 'Hi sir. I am listening—tell me what to schedule or note down.',
     };
   }
 
@@ -117,7 +144,7 @@ export function parseOfflineIntent(
   }
 
   // 2. Query today's schedule / pending tasks
-  if (/(show|what).*(today|schedule|plan|complete today|due)/i.test(lower)) {
+  if (/(show|what).*(today|schedule|plan|complete today|due)/i.test(lower) && !/\b(add|create|note|homework|meeting|visit)\b/i.test(lower)) {
     return {
       intent: 'query_schedule',
       toolCall: {
@@ -180,17 +207,47 @@ export function parseOfflineIntent(
       },
       missingFields: [],
       clarificationPrompt: null,
-      replyText: `Preparing to move "${cleaned || 'session'}" to ${extractedDate ?? referenceDateStr}${extractedTime ? ` at ${extractedTime}` : ''}, sir.`,
+      replyText: `Moved "${cleaned || 'session'}" to ${extractedDate ?? referenceDateStr}${extractedTime ? ` at ${extractedTime}` : ''}, sir.`,
     };
   }
 
-  // 5. Note down / Meeting / Office Visit + Automatic Reminder Notification
-  if (/\b(note down|write down|meeting|visit|office|appointment|sir)\b/i.test(lower)) {
+  // 5. Create goal
+  if (/\b(goal|target)\b/i.test(lower) && /\b(create|add|set|new)\b/i.test(lower)) {
+    const title = extractKeywordsTitle(trimmed);
+    return {
+      intent: 'create_goal',
+      toolCall: {
+        id: uuidv4(),
+        name: 'create_goal',
+        arguments: {
+          title,
+          goal_type: /\bdaily\b/i.test(lower) ? 'daily' : /\bmonthly\b/i.test(lower) ? 'monthly' : 'weekly',
+          target_value: 1,
+        },
+      },
+      missingFields: [],
+      clarificationPrompt: null,
+      replyText: `Added goal: "${title}", sir.`,
+    };
+  }
+
+  // 6. Any task / homework / meeting / visit / reminder / note-down request
+  //    Extracts concise keywords + date + time and schedules BOTH task/event & reminder notification.
+  if (
+    /\b(note down|write down|meeting|visit|office|appointment|homework|assignment|submission|schedule|create|add|practice|study|task|solve|leetcode|dsa|remind|reminder|complete|finish)\b/i.test(
+      lower
+    )
+  ) {
     const targetDate = extractedDate ?? referenceDateStr;
-    const targetTime = extractedTime ?? '10:00';
-    const endTime = addMinutesToHHMM(targetTime, 30);
-    const cleanedTitle = cleanCommandText(trimmed) || 'Meeting / Visit';
+    const targetTime = extractedTime ?? '09:00';
+    const endTime = addMinutesToHHMM(targetTime, 45);
+    const keywordTitle = extractKeywordsTitle(trimmed);
     const locationMatch = /\b(office|room\s+\w+|lab\s+\w+)\b/i.exec(trimmed);
+    const recurrence = /\bdaily\b/i.test(lower)
+      ? 'daily'
+      : /\bweekly\b/i.test(lower)
+      ? 'weekly'
+      : null;
 
     return {
       intent: 'schedule_and_remind',
@@ -198,104 +255,18 @@ export function parseOfflineIntent(
         id: uuidv4(),
         name: 'schedule_and_remind',
         arguments: {
-          title: cleanedTitle.charAt(0).toUpperCase() + cleanedTitle.slice(1),
+          title: keywordTitle,
           event_date: targetDate,
           start_time: targetTime,
           end_time: endTime,
           location: locationMatch ? locationMatch[0] : '',
           trigger_at: `${targetDate}T${targetTime}:00`,
-        },
-      },
-      missingFields: [],
-      clarificationPrompt: null,
-      replyText: `Noted, sir. Scheduled "${cleanedTitle}" on ${targetDate} at ${targetTime} with a reminder notification.`,
-    };
-  }
-
-  // 6. Create reminder
-  if (/\b(remind me|reminder)\b/i.test(lower)) {
-    const title = trimmed
-      .replace(/.*?\bremind me\s+(to|about)?\s*/i, '')
-      .replace(/\b(today|tomorrow|at\s+\d+(:\d+)?\s*(am|pm)?)\b/gi, '')
-      .trim();
-    if (!title) {
-      return {
-        intent: 'create_reminder',
-        toolCall: null,
-        missingFields: ['title'],
-        clarificationPrompt: 'What should I remind you about, sir?',
-        replyText: 'What should I remind you about, sir?',
-      };
-    }
-    const targetDate = extractedDate ?? referenceDateStr;
-    const targetTime = extractedTime ?? '09:00';
-    return {
-      intent: 'create_reminder',
-      toolCall: {
-        id: uuidv4(),
-        name: 'create_reminder',
-        arguments: {
-          title,
-          trigger_at: `${targetDate}T${targetTime}:00`,
-        },
-      },
-      missingFields: [],
-      clarificationPrompt: null,
-      replyText: `Prepared reminder: "${title}" on ${targetDate} at ${targetTime}, sir.`,
-    };
-  }
-
-  // 7. Create goal
-  if (/\b(goal|target)\b/i.test(lower) && /\b(create|add|set|new)\b/i.test(lower)) {
-    const title = trimmed.replace(/\b(create|add|set|new|a|my|goal|target)\b/gi, '').trim();
-    return {
-      intent: 'create_goal',
-      toolCall: {
-        id: uuidv4(),
-        name: 'create_goal',
-        arguments: {
-          title: title || 'New Goal',
-          goal_type: /\bdaily\b/i.test(lower) ? 'daily' : /\bmonthly\b/i.test(lower) ? 'monthly' : 'weekly',
-          target_value: 1,
-        },
-      },
-      missingFields: [],
-      clarificationPrompt: null,
-      replyText: `Prepared goal: "${title || 'New Goal'}", sir.`,
-    };
-  }
-
-  // 8. Create task / daily practice / assignment / submission
-  if (
-    /\b(create|add|schedule|practice|assignment|submission|study|task|solve|leetcode|dsa)\b/i.test(lower)
-  ) {
-    const recurrence = /\bdaily\b/i.test(lower)
-      ? 'daily'
-      : /\bweekly\b/i.test(lower)
-      ? 'weekly'
-      : null;
-    const priority = /\b(urgent|asap|submission|exam|deadline)\b/i.test(lower) ? 'high' : 'medium';
-    const title = trimmed
-      .replace(/^(please\s+)?(create|add|schedule)\s+(a\s+)?/i, '')
-      .replace(/\b(today|tomorrow)\b/gi, '')
-      .trim();
-
-    return {
-      intent: 'create_task',
-      toolCall: {
-        id: uuidv4(),
-        name: 'create_task',
-        arguments: {
-          title: title || trimmed,
-          scheduled_date: extractedDate ?? referenceDateStr,
-          scheduled_time: extractedTime,
           recurrence_rule: recurrence,
-          priority,
         },
       },
       missingFields: [],
       clarificationPrompt: null,
-      replyText: `Prepared task: "${title || trimmed}" for ${extractedDate ?? referenceDateStr}.`,
+      replyText: `Scheduled "${keywordTitle}" for ${targetDate} at ${targetTime} with reminder enabled, sir.`,
     };
   }
 
@@ -305,6 +276,6 @@ export function parseOfflineIntent(
     missingFields: [],
     clarificationPrompt: null,
     replyText:
-      'I am in Offline NLU mode, sir. Say "Hi JARVIS", or ask me to note down a meeting, visit, task, or reminder with a time.',
+      'Hi sir. Say "Hi JARVIS", or tell me any task, homework, meeting, or reminder and I will note the keywords, schedule it, and set a reminder.',
   };
 }

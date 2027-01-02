@@ -361,3 +361,4 @@
 - [ironman-mascot] #v2-007: Verified GitHub Actions APK release workflow produces jarvis.apk
 - [apk-release] #v2-008: Verified Web Speech recognition and TTS Hi sir response
 - [pwa-install] #v2-009: Verified tactile notification banner renders on dashboard and chat
+- [offline-alerts] #v2-010: Verified keyword extraction strips filler phrases cleanly

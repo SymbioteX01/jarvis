@@ -446,3 +446,4 @@
 - [apk-release] #v2-092: Verified automatic reminder creation on scheduled tasks
 - [pwa-install] #v2-093: Verified Android notification channel initialization before scheduling
 - [offline-alerts] #v2-094: Verified 5-second test alert triggers offline local notification
+- [readme-gallery] #v2-095: Verified Done/Undo toggle updates event completion and profile XP

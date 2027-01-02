@@ -16,6 +16,7 @@ import {
   completeReminder,
   createAndScheduleReminder,
   requestNotificationPermissions,
+  scheduleTestNotification,
   snoozeReminder,
 } from '@/notifications/notificationEngine';
 import { getDataStore } from '@/repositories';
@@ -46,6 +47,15 @@ export default function RemindersScreen() {
   const handleEnablePerms = async () => {
     const res = await requestNotificationPermissions();
     setPermNote(res.platformNote);
+  };
+
+  const handleTestNotification = async () => {
+    if (!userId) return;
+    const store = await getDataStore();
+    await requestNotificationPermissions();
+    await scheduleTestNotification(store, userId);
+    setPermNote('Test reminder scheduled — it will fire in 5 seconds (even offline on Android/iOS).');
+    await queryClient.invalidateQueries({ queryKey: ['reminders'] });
   };
 
   const handleCreate = async () => {
@@ -101,7 +111,10 @@ export default function RemindersScreen() {
                   ? 'Web reminders work while the browser is open. Guaranteed offline background delivery requires Android/iOS.'
                   : 'Scheduled local reminders are stored on-device and fire even without internet.')}
             </Text>
-            <TactileButton label="Enable Notification Permission" onPress={() => void handleEnablePerms()} variant="secondary" />
+            <View style={styles.rowBtns}>
+              <TactileButton label="Enable Permissions" onPress={() => void handleEnablePerms()} variant="secondary" style={styles.half} />
+              <TactileButton label="Test Alert (5s)" onPress={() => void handleTestNotification()} variant="primary" style={styles.half} />
+            </View>
           </TactileCard>
 
           {reminders.length === 0 && (

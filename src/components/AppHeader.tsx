@@ -1,20 +1,27 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Colors, FontFamilies, Radii, tactileSurface } from '@/theme';
+import { BoltRobot } from './BoltRobot';
 import { ConnectivityBadge, ConnectivityStatus } from './ConnectivityBadge';
-import { JarvisLogo } from './JarvisLogo';
 
 interface AppHeaderProps {
   title: string;
   subtitle: string;
   connectivity: ConnectivityStatus;
   showLogo?: boolean;
+  robotVariant?: 'wave' | 'speech';
 }
 
-export function AppHeader({ title, subtitle, connectivity, showLogo = true }: AppHeaderProps) {
+export function AppHeader({
+  title,
+  subtitle,
+  connectivity,
+  showLogo = true,
+  robotVariant = 'wave',
+}: AppHeaderProps) {
   return (
     <View style={[styles.header, tactileSurface(Colors.purpleHeader, Colors.purpleBorder, Radii.card)]}>
-      {showLogo && <JarvisLogo size={44} />}
+      {showLogo && <BoltRobot size={52} variant={robotVariant} />}
       <View style={styles.textWrap}>
         <Text style={styles.title} numberOfLines={1}>
           {title}

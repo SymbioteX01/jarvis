@@ -501,3 +501,4 @@
 - [reminder-engine] #v2-147: Verified GitHub Actions APK release workflow produces jarvis.apk
 - [android-channel] #v2-148: Verified Web Speech recognition and TTS Hi sir response
 - [web-dispatcher] #v2-149: Verified tactile notification banner renders on dashboard and chat
+- [done-toggle] #v2-150: Verified keyword extraction strips filler phrases cleanly

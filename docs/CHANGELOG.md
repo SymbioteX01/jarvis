@@ -393,3 +393,4 @@
 - [reminder-engine] #v2-039: Verified tactile notification banner renders on dashboard and chat
 - [android-channel] #v2-040: Verified keyword extraction strips filler phrases cleanly
 - [web-dispatcher] #v2-041: Verified tomorrow date resolution and default scheduling slot
+- [done-toggle] #v2-042: Verified automatic reminder creation on scheduled tasks

@@ -274,3 +274,38 @@ export async function generateDailySchedule(
 
   return scheduled;
 }
+
+export async function toggleEventCompletion(
+  store: IDataStore,
+  userId: string,
+  eventId: string
+): Promise<CalendarEvent> {
+  const existing = await store.events.getById(userId, eventId);
+  if (!existing) throw new Error('Event not found.');
+
+  const now = new Date().toISOString();
+  const nextCompleted = !existing.is_completed;
+  const updated = await store.events.upsert({
+    ...existing,
+    is_completed: nextCompleted,
+    updated_at: now,
+    version: existing.version + 1,
+  });
+
+  // Update XP on profile
+  const profile = await store.profiles.getById(userId, userId);
+  if (profile) {
+    const xpDelta = nextCompleted ? existing.xp_reward : -existing.xp_reward;
+    const newXp = Math.max(0, profile.xp + xpDelta);
+    await store.profiles.upsert({
+      ...profile,
+      xp: newXp,
+      level: Math.max(1, Math.floor(newXp / 1000) + 1),
+      coins: Math.max(0, profile.coins + (nextCompleted ? 10 : -10)),
+      updated_at: now,
+      version: profile.version + 1,
+    });
+  }
+
+  return updated;
+}

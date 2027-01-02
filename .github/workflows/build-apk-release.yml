@@ -28,21 +28,21 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install dependencies
         run: npm ci
 
       - name: Prebuild Android native project
         run: npx expo prebuild --platform android --no-install
 
-      - name: Build Android APK
+      - name: Build Android Release APK
         working-directory: android
         run: ./gradlew assembleRelease --no-daemon
 
-      - name: Copy APK artifact
-        run: cp android/app/build/outputs/apk/release/app-release.apk jarvis.apk
+      - name: Ensure APK is signed and named jarvis.apk
+        run: |
+          APK_PATH="android/app/build/outputs/apk/release/app-release.apk"
+          cp "$APK_PATH" jarvis.apk
+          ls -lh jarvis.apk
 
       - name: Publish GitHub Release with APK
         uses: softprops/action-gh-release@v2

@@ -378,3 +378,4 @@
 - [nlu-keywords] #v2-024: Verified 5-second test alert triggers offline local notification
 - [voice-wake] #v2-025: Verified Done/Undo toggle updates event completion and profile XP
 - [auto-schedule] #v2-026: Verified Iron Man JARVIS mascot renders across header and assistant
+- [reminder-engine] #v2-027: Verified GitHub Actions APK release workflow produces jarvis.apk

@@ -470,3 +470,4 @@
 - [apk-release] #v2-116: Verified Iron Man JARVIS mascot renders across header and assistant
 - [pwa-install] #v2-117: Verified GitHub Actions APK release workflow produces jarvis.apk
 - [offline-alerts] #v2-118: Verified Web Speech recognition and TTS Hi sir response
+- [readme-gallery] #v2-119: Verified tactile notification banner renders on dashboard and chat
